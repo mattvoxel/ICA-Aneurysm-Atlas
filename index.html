@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>ICA Aneurysm Atlas | MattVoxel</title>
+<meta name="application-name" content="MattVoxel">
+<meta name="description" content="MattVoxel | Interactive Neuroradiology Education. Explore nine MRA cases with a linked ICA model, illustrated lessons and a localization challenge.">
+<meta name="theme-color" content="#090b12">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgYXJpYS1oaWRkZW49InRydWUiIGNsYXNzPSJ2b3hlbE1hcmsiPgo8ZyBzdHJva2U9Im5vbmUiPgo8cGF0aCBmaWxsPSIjNzI0YWRiIiBkPSJNMyAzMC41djRMMjQgNDZsMjEtMTEuNXYtNEwyNCA0MS44eiIvPgo8cGF0aCBmaWxsPSIjOTU2ZGY5IiBkPSJNMyAzMC41IDI0IDE5bDIxIDExLjVMMjQgNDJ6Ii8+CjxwYXRoIGZpbGw9IiMwOTBiMTIiIGQ9Im0zIDI1IDIxIDExLjVMNDUgMjV2Mi41TDI0IDM5IDMgMjcuNXoiLz4KPHBhdGggZmlsbD0iIzhjNjBlYyIgZD0iTTMgMjF2NGwyMSAxMS41TDQ1IDI1di00TDI0IDMyeiIvPgo8cGF0aCBmaWxsPSIjYjE5OWZmIiBkPSJNMyAyMSAyNCA5LjUgNDUgMjEgMjQgMzIuNXoiLz4KPHBhdGggZmlsbD0iIzA5MGIxMiIgZD0iTTMgMTUuNSAyNCAyN2wyMS0xMS41VjE4TDI0IDI5LjUgMyAxOHoiLz4KPHBhdGggZmlsbD0iI2FkOGVmZiIgZD0iTTMgMTEuNXY0TDI0IDI3VjIzeiIvPgo8cGF0aCBmaWxsPSIjODM2MWRlIiBkPSJNMjQgMjN2NGwyMS0xMS41di00eiIvPgo8cGF0aCBmaWxsPSIjZTBkNmZmIiBkPSJNMyAxMS41IDI0IDBsMjEgMTEuNUwyNCAyM3oiLz4KPHBhdGggZmlsbD0iIzE5MTMyZSIgZD0ibTI0IDYgMTAgNS41TDI0IDE3bC0xMC01LjV6Ii8+CjxwYXRoIGZpbGw9IiMzZmI0YWEiIGQ9Ik0xNyA3LjV2NGw3IDMuOCA3LTMuOHYtNEwyNCAxMXoiLz4KPHBhdGggZmlsbD0iIzg3ZjhkNSIgZD0ibTE3IDcuNSA3LTMuOCA3IDMuOC03IDMuOHoiLz4KPC9nPjwvc3ZnPg==">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#090b12;--pane:#121520;--line:#2b2e40;--ink:#f3f3fc;--muted:#a2abc3;--violet:#c4b5ff;--gold:#ffd47e;--mint:#69e7c0;--hot:#ff967f;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 var(--font);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;accent-color:#ad92ff}
+button,select{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:550;color:#c4cbe0;white-space:nowrap;transition:background .15s,color .15s}
+button:hover,select:hover{color:white;background:#292d40}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+button:disabled{opacity:.42;cursor:default}button.active,button[aria-pressed=true]{background:#342853;color:#dfd3ff;border-color:#5a4981}
+button.primary{background:#bfa9ff;color:#1d113b;border:0;font-weight:650;padding:10px 16px}
+button.primary:hover{background:#dacbff}button.outline,select{border:1px solid #393c51}
+svg{display:block;width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:clamp(17px,1.6vw,23px);letter-spacing:-.65px;font-weight:650}h2{font-size:15px;letter-spacing:-.23px}h3{font-size:20px;line-height:1.22;letter-spacing:-.5px}small,.muted{color:var(--muted)}small{font-size:12px}.num{font:12px var(--mono);letter-spacing:-.2px}
+.row,header,.bar,footer,.tools,.group,.rail{display:flex;align-items:center;gap:8px}.grow{flex:1}.group{background:#090b13;border:1px solid var(--line);gap:2px;border-radius:10px;padding:3px}.group button{padding:6px 13px;border-radius:7px}
+#app{max-width:1920px;margin:auto;padding:0 clamp(10px,1.45vw,28px) 14px;height:100dvh;min-height:610px;display:flex;flex-direction:column;gap:12px}
+header{min-height:58px;padding-top:10px;justify-content:space-between;gap:12px}
+.brand{gap:12px}
+.eyebrow{font-size:10px;font-weight:650;letter-spacing:1.7px;color:var(--violet);text-transform:uppercase}
+header .group button{min-width:105px}main{display:grid;grid-template-columns:minmax(388px,41fr) minmax(505px,59fr);gap:12px;min-height:0;flex:1}
+section,footer{background:var(--pane);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+section{display:flex;flex-direction:column;min-height:0}.bar,.rail{padding:0 15px;flex:none;min-height:49px;gap:9px;border-bottom:1px solid var(--line)}
+.rail{border:0;border-top:1px solid var(--line);min-height:44px;padding:4px 13px}
+.bar .group button{padding:4px 10px}.bar .tools{gap:2px}.tools button,.square{padding:7px}.vline{height:20px;width:1px;background:var(--line);margin:0 4px}
+#space,#screen{flex:1;position:relative;min-height:0;isolation:isolate;overflow:hidden;user-select:none}
+#space{background:radial-gradient(ellipse at 50% 45%,#312536 0%,#1a1b2a 48%,#10121d 95%)}
+#space:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#bfb7e117 1px,transparent 1px);background-size:21px 21px;mask-image:linear-gradient(90deg,transparent,#000 34%,#000 66%,transparent)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#tree{cursor:grab}#tree:active{cursor:grabbing}#leaders{position:absolute;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pin{position:absolute;transform:translateY(-50%);padding:5px 6px;white-space:normal;gap:7px;line-height:1.16;text-align:left;font-weight:520;font-size:clamp(12px,1.02vw,15px);color:#d6daea;min-height:34px;background:#131622b8;backdrop-filter:blur(4px)}
+.pin b{display:grid;place-items:center;color:#e4dffb;font:600 12px var(--mono);background:#292b41;border:1px solid #474964;border-radius:100%;width:23px;height:23px;flex:none}
+.pin b{color:color-mix(in srgb,var(--tint) 58%,white);background:color-mix(in srgb,var(--tint) 14%,#121520);border-color:color-mix(in srgb,var(--tint) 54%,#121520)}
+.colorKey{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:#e3e3ee}
+.colorKey span{display:inline-flex;align-items:center;gap:7px}
+.colorKey i{border-radius:50%;width:10px;height:10px;box-shadow:inset 0 0 0 1px #ffffff27}
+.pin[data-side=r]{flex-direction:row-reverse;text-align:right}
+.pin.sel,.pin.sel:hover{background:#3a2e24;color:var(--gold);border-color:#98713b}.pin.sel b{background:var(--gold);color:#2f2012;border-color:transparent}
+.pin.pick{border-color:#a78bfa;color:#e0d6ff;background:#392b59}
+.pin:hover{background:#30293f}.pin.wrong{border-color:var(--hot)}
+#screen{background:#030407}#img{cursor:crosshair}.over{position:absolute;pointer-events:none;color:#d7deef;font:12px var(--mono);text-shadow:1px 1px 3px black,-1px -1px 3px black;line-height:1.55}#tl{top:12px;left:16px}#tr{right:16px;top:12px;text-align:right}#bl{bottom:11px;left:16px}#br{right:16px;bottom:11px}
+#busy{position:absolute;inset:0;background:#060713;display:grid;place-items:center;color:var(--violet)}
+#toast{position:absolute;bottom:9px;left:50%;max-width:86%;transform:translateX(-50%);font-size:13px;line-height:1.3;background:#181c2df2;border:1px solid #49516c;border-radius:8px;padding:7px 14px;pointer-events:none;text-align:center}
+#scrub{flex:1;min-width:20px;width:30px;height:5px;cursor:pointer;margin:0 5px}#counter{font-size:12px;white-space:nowrap}
+#angle{width:24%;height:5px;margin:0 4px}.tooltext{font-size:12px}.maprail{justify-content:space-between}.maprail button,.rail button{font-size:12px;padding:5px 8px}
+footer{padding:14px 18px;gap:20px;min-height:100px;overflow:visible}
+#caseInfo{min-width:215px;max-width:29%}#caseInfo h3{margin:4px 0 2px}
+#lesson{line-height:1.5;color:#d2d7e7;font-size:14px;flex:1;max-width:880px}#lesson strong{color:#fcfcff}#lesson .ok{color:var(--mint)}#lesson .miss{color:var(--hot)}#actions{display:flex;gap:7px;align-items:center;margin-left:auto;flex-wrap:wrap;justify-content:end}
+#editbar{padding:9px 13px;background:#211c33;border:1px solid #57467f;border-radius:12px;flex-wrap:wrap}#editbar input{width:85px;height:5px}#editbar label{font-size:12px}#editbar span{font-size:12px}
+dialog{color:var(--ink);background:#171a28;border:1px solid #3a3e54;border-radius:18px;width:min(560px,95vw);padding:24px;max-height:87dvh;box-shadow:0 25px 120px #0009}dialog::backdrop{background:#03050ace;backdrop-filter:blur(5px)}dialog h3{margin-bottom:6px}dialog h4{margin:19px 0 4px;color:var(--violet);font-size:14px}dialog p{color:#cbd1e2;line-height:1.55}dialog button{margin-top:12px}dialog .row{justify-content:space-between;flex-wrap:wrap}dialog .row button{margin:0}dialog a{color:var(--violet)}dialog hr{margin:20px 0;border:none;border-top:1px solid #36394e}dialog ul{padding-left:20px}
+#scorebar{gap:16px;font:13px var(--mono);color:var(--violet)}
+#focusMode main{display:flex}body.focus #left{display:none}body.focus main{grid-template-columns:1fr}body.focus #focusBtn{color:var(--gold)}
+@media(max-height:730px){#app{gap:8px;padding-bottom:9px}header{min-height:48px;padding-top:7px}.bar{min-height:43px}.rail{min-height:39px}footer{min-height:84px;padding:10px 15px}#lesson{font-size:13px}h3{font-size:18px}.pin{font-size:12px}.eyebrow{font-size:9px}}
+@media(max-width:1120px){.optional{display:none}#app{padding-left:10px;padding-right:10px}main{gap:8px}.bar,.rail{padding-left:9px;padding-right:9px;gap:4px}.pin{font-size:11.7px;gap:4px;padding:4px}.pin b{width:20px;height:20px;font-size:11px}footer{gap:12px}#lesson{font-size:13px}#caseInfo{min-width:180px}#actions{max-width:210px}.group button{padding:6px 8px}}
+@media(max-width:934px){#app{height:auto;min-height:100dvh;gap:8px}main{display:flex;flex-direction:column}header{flex-wrap:wrap;gap:6px}.brand{flex:1}header .group button{min-width:0}#left{height:clamp(430px,61vh,650px)}#right{height:clamp(430px,64vh,780px);order:-1}.pin{font-size:13px}.pin b{width:22px;height:22px}footer{flex-wrap:wrap;order:-1}header{order:-2}#caseInfo{max-width:60%}#lesson{order:3;flex-basis:100%}body.focus #right{height:76vh}.bar{gap:7px}.row.brand{min-width:210px}}
+@media(max-width:530px){#key svg,#target svg{display:none}.rail button{gap:0}.bar .tools button{padding:4px!important}.rail select{padding:3px;max-width:58px;font-size:11px}.rail #inspect{padding:1px}.pin{font-size:10.6px}#counter{font-size:11px}}
+@media(max-width:610px){header .group{order:3;width:100%}header .group button{flex:1}header button{padding:7px}.bar .tools button{padding:6px}.bar{gap:3px}.bar .group button{font-size:12px;padding:5px 7px}.slim{display:none}.pin{font-size:11px;gap:3px}.pin b{width:19px;height:19px}.rail{gap:2px}.rail button{padding:5px}.over{font-size:10px}#app{padding:0 6px 10px}#left{height:445px}#right{height:440px}#caseInfo{min-width:100px;flex:1}#caseInfo h3{font-size:16px}#actions button{font-size:12px;padding:7px}#actions{max-width:45%}footer{padding:10px;gap:7px}#lesson{font-size:12px}.tools .vline{display:none}#scorebar{font-size:11px;gap:6px}}
+#br{pointer-events:auto;border:1px solid #ffffff25;background:#080b147a;white-space:pre;padding:3px 7px;line-height:1.3}
+#br:hover{background:#32374b}
+#tr{display:flex;align-items:center;gap:5px;pointer-events:auto}
+#tr button{font:11px var(--mono);padding:3px 6px;color:#edf2ff;border-color:#9ba4bd4a;background:#10131fc7;border-radius:5px}
+#tr button:hover{background:#333850}
+#tr button[aria-pressed=true]{color:#eadfff;background:#392964;border-color:#9178cd}
+#mag{min-width:39px;pointer-events:none}
+@media(max-width:490px){#tr{right:6px;gap:3px}#tr button{font-size:10px;padding:3px}#mag{min-width:30px}}
+#gesture{pointer-events:none;color:#ebdefc;background:#100e1dc9;position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:12px;padding:5px 10px;border-radius:7px}
+.ctrlGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:12px}
+.ctrlGrid label,.ctrlList label{display:flex;gap:6px;align-items:center;font-size:13px;color:#d7daeb}
+.ctrlGrid label{align-items:stretch;flex-direction:column}
+.ctrlGrid select,.ctrlGrid input[type=number]{min-width:0;width:100%;background:#0f111c;border:1px solid #474a60;border-radius:8px;padding:8px 10px;color:#fff}
+.ctrlList{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.ctrlList input{accent-color:#bb9dff}
+#dlg .cmds{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#dlg .cmds button{margin:0}
+#dlg .infoLine{color:#abb3c9;font-size:12px;margin-top:9px}
+#dlg kbd{font:12px var(--mono);background:#303045;border-radius:4px;padding:2px 4px;color:#e7e4ff}
+#actions .bonus{border-color:#6b5599;background:#352952;color:#eadcff}
+#actions .bonus:hover{background:#4e3d72}
+@media(max-width:1160px){#controls span{display:none}.bar .tools button{padding:5px}}
+@media(max-width:690px){.ctrlList{grid-template-columns:1fr}#out,#in{display:none}#scorebar{max-width:110px;line-height:1.3}#app header>.row:last-child{gap:1px}}
+@media(max-width:405px){#right .bar .tools button{padding:3px!important}#right .bar .group button{padding:4px 5px}#app header{gap:2px}.row.brand{min-width:190px}#app header button{padding:5px}}
+#segmentKey{flex:none;container-type:inline-size;border-top:1px solid var(--line);background:#121520;padding:5px 8px}
+#segmentKey .keyRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;gap:0 2px}
+#segmentKey button{display:inline-flex;position:relative;min-height:26px;align-items:center;gap:6px;line-height:1.25;font-size:12px;font-size:clamp(11px,2.6cqi,13px);font-weight:510;color:#e2e5f0;border-radius:6px;padding:4px 5px;white-space:nowrap}
+#segmentKey i{width:11px;height:11px;border-radius:50%;flex:none;background:var(--swatch);box-shadow:inset 0 0 0 1px #ffffff38}
+#segmentKey button:hover,#segmentKey button.linked,#segmentKey button[aria-pressed=true]{background:#282d40;color:white;border-color:var(--swatch)}
+#segmentKey button[aria-pressed=true]{background:color-mix(in srgb,var(--swatch) 16%,#121520)}
+@container (max-width:403px){#segmentKey button{padding:3px;gap:4px}#segmentKey i{width:10px;height:10px}}
+@container (max-width:355px){#segmentKey .keyRow{display:contents}#segmentKey .keyRows{display:flex;justify-content:space-evenly;flex-wrap:wrap}#segmentKey button{min-height:29px}}
+@media(min-width:935px){main{min-height:449px}}
+@media(max-width:934px){#left{height:auto}#space{flex:none;height:clamp(339px,calc(61vh - 95px),555px)}#segmentKey button{min-height:31px}}
+@media(max-width:610px){#space{height:352px}}
+/* The teaching pages use a separate modal so scrolling and keyboard input stay local. */
+#contents{color:#ddd5ff}
+header .group button{min-width:0;padding-inline:11px}
+@media(max-width:1280px){header .optional{display:none}header .group button{font-size:12px;padding-inline:8px}header .row{gap:4px}}
+@media(max-width:1070px){#guide span{display:none}header .group button{padding-inline:6px}header .group{gap:1px}header{gap:6px}}
+@media(max-width:865px){header .group{order:3;width:100%}header .group button{flex:1 1 0}header{flex-wrap:wrap}#app .brand{min-width:0}}
+@media(max-width:420px){#explore svg,#quiz svg{display:none}header .group button{padding-inline:4px}header .brand{gap:5px}.brand h1{font-size:15px}header .eyebrow{font-size:8px}}
+#reader{width:min(1024px,96vw);max-width:96vw;max-height:93dvh;background:#10131e;color:#f3f5ff;border:1px solid #424760;padding:0;overflow:hidden;border-radius:17px;--copy:#bcc5d9;--vio:#c9baff}
+#reader[open]{display:flex;flex-direction:column}
+#reader::backdrop{background:#050710cf;backdrop-filter:blur(6px)}
+#reader .readingBar{background:#171b2b;display:flex;align-items:center;gap:6px;padding:10px 15px;border-bottom:1px solid #30364a;flex:none}
+#reader .readingBar button{font-size:13px;padding:7px 12px;font-weight:570}
+#reader .readingBar [aria-current=page]{color:#ece5ff;background:#352d55;border-color:#5c508a}
+#reader #closeBook{padding:7px;min-width:32px}
+#reader .quickName{display:none}
+#chapter{padding:clamp(16px,2.3vw,30px);overflow:auto;min-height:0;overscroll-behavior:contain;outline:0}
+#reader h2{font-size:clamp(23px,2.6vw,31px);letter-spacing:-.8px;line-height:1.15;font-weight:670}
+#reader h3{margin:0;font-size:17px;letter-spacing:-.28px;line-height:1.25}
+#reader p{color:var(--copy);line-height:1.52;font-size:14px;margin:0}
+#reader strong{color:var(--ink)}
+#reader .lede{margin:7px 0 0;max-width:82ch}
+#reader .chapterHead,#reader .lineTitle,#reader .nextLine{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#reader .lineTitle{margin:21px 0 11px}
+#reader .lineTitle small{color:#abb5d0}
+#reader .grid2,#reader .grid3{display:grid;gap:13px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#reader .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#reader .tile,#reader .chapterLink,#reader .caseLink,#reader .quizBox{border:1px solid #32394f;background:#191e2e;border-radius:13px;overflow:hidden}
+#reader .chapterLink,#reader .caseLink{color:#eceffc;white-space:normal;text-align:left;justify-content:flex-start}
+#reader .chapterLink:hover,#reader .caseLink:hover{border-color:#9982e7;background:#212740}
+#reader .chapterLink{display:grid;grid-template-columns:30% 1fr;gap:14px;padding:12px;margin-top:17px;align-items:center}
+#reader .chapterLink .thumb{display:block;background:#10131f;border-radius:8px;overflow:hidden}
+#reader .chapterLink b{display:block;font-size:17px;line-height:1.22;font-weight:640;letter-spacing:-.25px;margin:5px 0}
+#reader .chapterLink small{display:block;font-size:12.5px;color:#b0bad1;line-height:1.35;font-weight:430}
+#reader .indexNum{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--vio)}
+#reader .caseList{gap:8px}
+#reader .caseLink{display:flex;gap:10px;min-height:56px;padding:9px 12px;border-radius:10px;line-height:1.25;font-size:13px;font-weight:540}
+#reader .caseLink .number{border:1px solid #42495c;background:#111626;border-radius:7px;min-width:29px;height:29px;display:grid;place-items:center;font:600 12px var(--mono);color:var(--tint)}
+#reader .caseLink .to{margin-left:auto;color:#a59bc9}
+#reader .caseLink.bonusLink{background:#211e33;border-color:#443660;margin-top:8px;width:100%;min-height:46px}
+#reader .caseLink.bonusLink:hover{border-color:#a28bf2}
+#reader .tile{display:flex;flex-direction:column;margin:0}
+#reader .diagram{background:radial-gradient(ellipse at 50% 46%,#1d2539,#0d111e 88%);border-bottom:1px solid #2b3349}
+#reader svg.plate{display:block;width:100%;height:auto;stroke:none;fill:none;stroke-width:1;max-height:192px;margin:auto}
+#reader .grid2 .tile svg.plate{max-height:233px}
+#reader figcaption{padding:13px 15px 16px}
+#reader figcaption h3{margin-bottom:6px}
+#reader figcaption p{font-size:13.5px}
+#chapter.noHints .hints{display:none}
+#chapter.noBranch .branch,#chapter.noBranch .branchNote{display:none}
+#chapter .unseen{display:none}
+#chapter.noBranch .unseen{display:block}
+#chapter.noBranch .seen{display:none}
+#reader .insight{padding:12px 16px;background:#182334;border-left:3px solid #82c6df;border-radius:2px 9px 9px 2px;margin-top:16px;color:#d5e5f1}
+#reader .actionsRow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#reader .tSwitch{display:inline-flex;gap:2px;padding:3px;background:#090e19;border:1px solid #30374c;border-radius:9px;flex-wrap:wrap}
+#reader .tSwitch button{font-size:12px;padding:6px 9px}
+#reader .tSwitch button[aria-pressed=true]{color:#f2eaff}
+#reader .nextLine{margin-top:20px;padding-top:15px;border-top:1px solid #2e354a}
+#reader .nextLine button,#reader .actionsRow button{white-space:normal}
+#reader .quizBox{padding:15px;margin-top:17px}
+#reader .quizBox h3{font-size:16px;margin:4px 0 12px}
+#reader .quizBox [aria-pressed=true]{background:#40355f;border-color:#a891f5}
+#reader .quizBox p:not(:empty){margin-top:11px}
+#reader .quizBox p.good{color:#82e0c4}
+#reader .quizBox p.retry{color:#ffcc86}
+#reader .refs{font-size:13px;line-height:1.5;margin-top:17px;color:var(--copy)}
+#reader summary{cursor:pointer;color:#c1b5f8;font-weight:550}
+#reader .refs a{display:block;margin:8px 0;text-decoration:underline;text-underline-offset:3px}
+#reader .readMore{display:inline-block;margin-top:14px;color:var(--vio);font-size:13px}
+#reader .subrow{margin:15px 0 11px}
+@media(max-width:850px){#reader .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}#reader .chapterLink{grid-template-columns:1fr}.chapterLink .thumb svg.plate{max-height:95px!important}#reader .grid2{gap:10px}}
+@media(max-width:650px){#reader{width:98vw;max-width:98vw;border-radius:12px;max-height:95dvh}#reader .readingBar{padding:8px;gap:3px}#reader .readingBar button{font-size:12px;padding:6px}#reader .readingBar .fullName,#bookIndex svg{display:none}#reader .quickName{display:inline}#reader .chapterLink{grid-template-columns:25% 1fr;margin-top:0;padding:10px;gap:12px}#reader .grid2,#reader .grid3{grid-template-columns:1fr}#reader .tocChapters{margin-top:16px}#reader .caseLink{min-height:44px}#reader .chapterLink b{font-size:16px}#reader .lineTitle{margin-top:16px}#reader .chapterHead{align-items:flex-start}#reader .tile svg.plate{max-height:185px}}
+@media(max-width:380px){#reader .readingBar button{font-size:11px;padding:6px 4px}#reader .readingBar{padding-inline:5px;gap:1px}#reader .chapterLink small{font-size:12px}}
+
+/* MattVoxel */
+#app header .brand{flex:none;gap:10px;white-space:nowrap}
+.voxelMark{width:41px;height:41px;display:block}
+.wordmark{font:750 23px/1.07 var(--font);letter-spacing:-.95px;color:#fbfaff}
+.wordmark span{color:#bfabff}
+.strap{font:500 11.5px/1.35 var(--font);letter-spacing:.02px;color:#b2bcd4;margin-top:2px}
+.brand h1{border-left:1px solid #383d52;padding:2px 0 2px clamp(14px,1.35vw,25px);margin-left:clamp(4px,.65vw,14px);font-size:clamp(18px,1.42vw,22px);line-height:1.35;letter-spacing:-.52px}
+.mvLine{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.mvLine .wordmark{font-size:17px;letter-spacing:-.55px}
+.mvLine .strap{border-left:1px solid #484c63;padding-left:9px;margin:0;font-size:12px}
+#scorebar{max-width:118px;line-height:1.35}
+@media(max-width:1170px){
+ #app header .brand{display:grid;grid-template-columns:auto auto;column-gap:9px;row-gap:1px;align-items:center}
+ .voxelMark{grid-row:1/3;width:37px;height:37px}
+ .imprint{display:flex;align-items:center;gap:8px}
+ .imprint .strap{font-size:10.5px;letter-spacing:0;margin:0}
+ .imprint .wordmark{font-size:15px;letter-spacing:-.45px}
+ .brand h1{border:0;padding:0;margin:0;font-size:18px;line-height:1.22}
+}
+@media(max-width:980px){#app header #controls span{display:none}}
+@media(max-width:920px) and (min-width:866px), (max-width:570px){
+ .imprint .strap{display:none}
+}
+@media(max-width:570px){
+ #app header .brand{column-gap:6px}
+ .imprint .wordmark{font-size:14px}
+ .brand h1{font-size:16px}
+ .voxelMark{height:33px;width:33px}
+ #app header #scorebar{max-width:76px;font-size:11px}
+}
+@media(max-width:425px){
+ .mvLine{align-items:flex-start;flex-direction:column;gap:3px}
+ .mvLine .strap{border:0;padding:0;font-size:11px}
+}
+@media(max-width:370px){
+ #app header:has(#scorebar:not([hidden])) .voxelMark{display:none}
+ #app header:has(#scorebar:not([hidden])) .brand{grid-template-columns:auto}
+ #app header #scorebar{max-width:54px}
+ #app header .brand h1{font-size:14px}
+}
+</style><meta name="referrer" content="no-referrer"></head><body>
+<div id="app">
+<header>
+<div class="row brand">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" class="voxelMark">
+<g stroke="none">
+<path fill="#724adb" d="M3 30.5v4L24 46l21-11.5v-4L24 41.8z"/>
+<path fill="#956df9" d="M3 30.5 24 19l21 11.5L24 42z"/>
+<path fill="#090b12" d="m3 25 21 11.5L45 25v2.5L24 39 3 27.5z"/>
+<path fill="#8c60ec" d="M3 21v4l21 11.5L45 25v-4L24 32z"/>
+<path fill="#b199ff" d="M3 21 24 9.5 45 21 24 32.5z"/>
+<path fill="#090b12" d="M3 15.5 24 27l21-11.5V18L24 29.5 3 18z"/>
+<path fill="#ad8eff" d="M3 11.5v4L24 27V23z"/>
+<path fill="#8361de" d="M24 23v4l21-11.5v-4z"/>
+<path fill="#e0d6ff" d="M3 11.5 24 0l21 11.5L24 23z"/>
+<path fill="#19132e" d="m24 6 10 5.5L24 17l-10-5.5z"/>
+<path fill="#3fb4aa" d="M17 7.5v4l7 3.8 7-3.8v-4L24 11z"/>
+<path fill="#87f8d5" d="m17 7.5 7-3.8 7 3.8-7 3.8z"/>
+</g></svg>
+<div class="imprint"><div class="wordmark">Matt<span>Voxel</span></div><div class="strap">Interactive Neuroradiology Education</div></div>
+<h1>ICA Aneurysm Atlas</h1>
+</div>
+<div class="group"><button id="contents" data-icon="list" aria-haspopup="dialog" title="Table of contents">Contents</button><button id="explore" data-icon="book">Explore</button><button id="quiz" title="Score target placement and branch identification" data-icon="target">Challenge</button></div>
+<div class="row"><div class="row" id="scorebar" hidden></div><button id="edit" data-icon="edit" title="Review and edit scoring targets"><span class="optional">Edit targets</span></button><button id="controls" data-icon="settings" title="Mouse, trackpad and image controls"><span>Controls</span></button><button id="guide" data-icon="help" title="Viewer guide"><span class="slim">Guide</span></button></div>
+</header>
+<div id="editbar" hidden class="row">
+<b>Target editor</b><span id="edmsg" class="grow"></span>
+<label>Width <input id="rx" type="range" min="0.3" max="12" step="0.05"></label>
+<label>Height <input id="ry" type="range" min="0.3" max="12" step="0.05"></label>
+<button id="makeKey" class="outline">Set key</button><button id="remove" class="outline">Remove</button><button id="undo" class="outline">Undo</button><button id="save" class="primary">Save targets</button></div>
+<main>
+<section id="left">
+<div class="bar"><h2>ICA anatomy</h2><small class="optional">• 3D schematic</small><div class="grow"></div><button title="Show or hide branch names and segment colors" id="labels" data-icon="tag">Labels</button><button id="rings" data-icon="ring">Dural rings</button></div>
+<div id="space"><canvas id="tree" aria-label="Rotatable teaching model of the internal carotid artery"></canvas><svg id="leaders"></svg><div id="pins"></div></div>
+<div id="segmentKey" role="group" aria-label="ICA segment colors. Select a name to highlight it on the model."></div>
+<div class="rail maprail"><small>Drag to rotate</small><input type="range" min="-180" max="180" value="0" id="angle" aria-label="Model rotation"><span id="deg" class="num"></span><button id="home" data-icon="reset">Reset view</button></div>
+</section>
+<section id="right">
+<div class="bar"><h2 class="slim">MRA</h2><div class="group"><button id="ax">Axial</button><button id="mip" title="Sliding maximum intensity projection">MIP</button><button id="rot" title="Rotating MIP of the actual MRA">3D</button></div>
+<div class="grow"></div><div class="tools">
+<button id="mark" title="Navigate (M) • Click to mark, drag to browse" data-icon="target"></button><button id="pan" title="Pan image (P)" data-icon="pan"></button><button id="zoomTool" title="Zoom by dragging up or down (V)" data-icon="magnify"></button><button id="level" data-icon="contrast" title="Window and level (W)"></button>
+<div class="vline"></div><button id="out" data-icon="minus" title="Zoom out (-)"></button><button id="in" data-icon="plus" title="Zoom in (+)"></button><button id="reset" data-icon="reset" title="Reset image (R)"></button>
+<button id="focusBtn" data-icon="full" title="Expand or restore image (F)"></button></div></div>
+<div id="screen">
+<canvas id="img" tabindex="0" aria-label="MRA. Scroll or drag to browse. Click to mark a finding. See Controls for more options."></canvas>
+<div id="tl" class="over"></div><div id="tr" class="over"><button id="sampling" title="Toggle interpolated detail or individual pixels">Detail</button><button id="native" title="Toggle one source pixel per screen pixel">1:1</button><span id="mag"></span></div><div id="bl" class="over"></div><button id="br" class="over" title="Set window width and level"></button><div id="gesture" hidden></div><div id="toast" hidden role="status"></div><div id="busy">Opening MRA…</div>
+</div>
+<div class="rail"><button id="back" title="Previous slice" data-icon="prev"></button><span id="counter" class="num"></span><input id="scrub" type="range" aria-label="Image slice or MIP angle" min="1"><button id="forward" title="Next slice" data-icon="next"></button>
+<select hidden id="slab" aria-label="MIP thickness"><option>3 mm</option><option selected>6 mm</option><option>10 mm</option><option>16 mm</option></select>
+<button id="key" data-icon="key" title="Go to key slice (K)">Key slice</button><button id="inspect" title="Magnify the finding (Z)" data-icon="magnify"><span class="optional">Inspect</span></button><button id="target" data-icon="eye">Target</button></div>
+</section>
+</main>
+<footer aria-live="polite"><div id="caseInfo"><div id="kicker" class="eyebrow"></div><h3 id="title"></h3><small id="sub"></small></div><div id="lesson"></div><div id="actions"></div></footer>
+<dialog id="reader" aria-labelledby="chapterTitle">
+<div class="readingBar">
+<button data-page="index" id="bookIndex" aria-label="Table of contents" data-icon="list">Contents</button>
+<button data-page="types" id="bookTypes">Aneurysm types</button>
+<button data-page="compare" id="bookCompare"><span class="fullName">Infundibulum vs aneurysm</span><span class="quickName">Compare</span></button>
+<div class="grow"></div>
+<button data-close="1" id="closeBook" title="Return to viewer" aria-label="Return to viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div id="chapter" tabindex="-1"></div>
+</dialog>
+</div>
+<dialog id="dlg"></dialog>
+<script id="data" type="application/json">[{"w":156,"h":126,"n":144,"ps":0.703125,"dz":0.7,"key":40,"win":[337,131],"roi":{"36":[115.5,65.5,2,2],"37":[115.5,65.5,2.6,2.6],"38":[115.5,65.5,3.5,3],"39":[116.5,64.5,4.1,4],"40":[116.5,64.5,4.3,4.2],"41":[116.5,64.5,4.3,4.7],"42":[116.5,65.5,4,4],"43":[116.5,65.5,3.4,3.7],"44":[116.5,65.5,2.8,3.2]}},{"w":288,"h":244,"n":245,"ps":0.3125,"dz":0.63,"key":81,"win":[358,144],"roi":{"79":[125.5,127.5,3,3],"80":[126.5,128.5,4,4],"81":[126.5,129.5,4.5,4.3],"82":[125.5,130.5,4,4],"83":[124.5,129.5,3,3]}},{"w":248,"h":210,"n":157,"ps":0.3615208,"dz":0.6,"key":70,"win":[515,210],"roi":{"68":[152.5,107.5,3,2.8],"69":[153.5,107.5,3.4,3.2],"70":[153.5,107.5,3.4,3.4],"71":[153.0,107.5,3,3.3],"72":[153.0,107.5,2.7,2.8]}},{"w":288,"h":244,"n":152,"ps":0.3125,"dz":0.63,"key":71,"win":[364,143],"roi":{"70":[168.5,114.5,3.8,3],"71":[169.5,115.0,4.8,3.8],"72":[170.5,115.5,4.6,4],"73":[170.5,117.5,3.8,4]}},{"w":210,"h":176,"n":164,"ps":0.4297,"dz":0.7,"key":85,"win":[946,398],"roi":{"82":[79.5,68.0,2.4,2.8],"83":[79.5,68.0,3.3,3.5],"84":[80.0,68.2,4,4],"85":[80.5,68.5,4.2,4.4],"86":[80.5,67.9,3.8,3.8],"87":[80.5,67.5,2.4,2.3]}},{"w":288,"h":244,"n":143,"ps":0.3125,"dz":0.63,"key":66,"win":[284,116],"roi":{"65":[120.9,128.0,3.5,3],"66":[121.0,127.5,4.4,4],"67":[121.5,127.5,4.4,4.5],"68":[121.5,127.5,4,4]}},{"w":126,"h":106,"n":108,"ps":0.71875,"dz":0.9,"key":45,"win":[327,131],"roi":{"42":[50.0,53.5,1.5,1.8],"43":[49.5,53.3,1.9,2.4],"44":[49.5,52.5,2.4,3.1],"45":[49.5,52.2,2.6,3.3],"46":[49.5,51.5,2.5,2.9],"47":[49.3,51.0,2,2.4]}},{"w":184,"h":156,"n":181,"ps":0.4882812,"dz":0.49,"key":78,"win":[283,113],"roi":{"77":[124.1,91.8,2.2,2.3],"78":[124.5,91.8,2.6,2.7],"79":[124.5,92.0,3.1,2.9],"80":[123.5,92.0,3,3.3],"81":[122.5,91.5,2.8,2.8]},"bonus":{"w":184,"h":156,"n":181,"ps":0.4882812,"dz":0.49,"key":68,"win":[283,113],"roi":{"66":[57.7,79.6,2.3,2.7],"67":[58.0,79.5,2.7,3],"68":[58.6,78.9,2.8,3.1],"69":[59.8,78.5,2.6,2.6],"70":[60.6,77.7,2.1,2.2]}}},{"w":248,"h":210,"n":199,"ps":0.362319,"dz":0.55,"key":127,"win":[353,145],"roi":{"124":[97.5,98.5,2.9,3.7],"125":[98.5,97.5,3.7,4],"126":[98.5,97.5,4,4.5],"127":[98.5,97.5,4.5,5],"128":[98.5,99.0,4.3,4.8],"129":[98.5,99.5,4,3.9],"130":[98.5,99.5,3.4,3]}}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent), base=structuredClone(D),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), TAU=2*Math.PI;
+const cleanApp=$('app').outerHTML;
+const icons={
+list:"M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5",
+settings:'M3 6h3m4 0h11M3 12h10m4 0h4M3 18h4m4 0h10M6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m-6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+target:'M12 2v5m0 10v5M2 12h5m10 0h5 M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 12h.01',
+edit:'M14 5l5 5M3 21l5-1L21 7l-4-4L4 16z',
+help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3h.01',
+tag:'M3 3h9l9 9-9 9-9-9zM8 8h.5',ring:'M22 12a10 5 0 1 1-20 0 10 5 0 1 1 20 0M22 8a10 5 0 1 1-20 0',
+magnify:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6m-3-3v6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',
+contrast:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 2v20M15 3v18M18 5v14M20 7v10',
+pan:'M2 12h20m-10 10V2M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3',
+full:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',eye:'M2 12Q12-4 22 12Q12 28 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+key:'M6 3h12v18l-6-5-6 5z'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(b=>{b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)); if(!b.innerText.trim())b.setAttribute('aria-label',b.title)});
+const cases=[
+['Petrous ICA','Left petrous ICA','Petrous segment · C2','Follow the ICA through the carotid canal. Compare the left-sided contour at the bend with the smaller, more uniform vessel on the right.'],
+['Meningohypophyseal','Right meningohypophyseal trunk','Cavernous segment · C4','Look along the posterior bend of the cavernous ICA. The meningohypophyseal trunk usually arises here, proximal to the inferolateral trunk.'],
+['Inferolateral trunk','Left inferolateral trunk','Cavernous segment · C4','Aneurysm or infundibulum? Trace the lateral projection for a branch leaving its apex. The teaching case leaves the distinction open.'],
+['Paraophthalmic','Left paraophthalmic ICA','Distal dural ring region','Look for a medial projection and compare its neck with the ophthalmic artery origin. The precise relationship to the distal dural ring may be indeterminate on MRA alone.'],
+['Ophthalmic','Right ophthalmic artery origin','Ophthalmic segment · C6','Trace the ophthalmic artery toward the optic canal and compare its origin with the neck of the outpouching. A nearby superior hypophyseal origin can be difficult to distinguish.'],
+['Superior hypophyseal','Right superior hypophyseal region','Supraclinoid ICA · C6','Follow the medial wall of the supraclinoid ICA toward the pituitary stalk. Individual superior hypophyseal branches are often too small to see on MRA.'],
+['PCom','Right posterior communicating artery','Communicating segment · C7','Trace the posterior communicating artery toward the posterior cerebral artery. Compare its origin with the more distal anterior choroidal origin.'],
+['Anterior choroidal','Left anterior choroidal artery','Communicating segment · C7','Look just distal to the posterior communicating artery. Follow the anterior choroidal artery posteriorly along the optic tract when visible.'],
+['ICA terminus','Right ICA terminus','Terminal bifurcation','Trace the ICA to the A1 and M1 origins. Scroll above the bifurcation to see the projection beyond the branch point.']
+];
+</script>
+
+<script>
+let yaw=0,labels=true,rings=false,hover=-1,spots=[],treeDrag=null;
+const pins=[], labelsAt=[['l',.865,'Petrous ICA'],['r',.61,'MHT'],['l',.687,'Inferolateral<br>trunk'],['l',.437,'Paraophthalmic'],['l',.273,'Ophthalmic'],['l',.105,'Superior<br>hypophyseal'],['r',.344,'PCom'],['r',.197,'Anterior<br>choroidal'],['r',.07,'ICA terminus']];
+const knots=[[290,441,78,14],[293,408,76,14],[285,381,70,14],[258,363,38,14],[224,350,-12,14],[217,327,-22,14],[231,297,-23,14],[238,264,-21,14],[231,245,-17,14],[213,242,-11,14],[172,252,0,14],[141,244,7,14],[129,222,9,14],[132,193,8,14],[146,167,7,13],[172,147,4,13],[207,132,0,12],[236,115,-3,12],[255,93,-5,11],[261,73,-8,11]];
+const branches=[
+[[261,73,-8,9],[286,65,16,9],[312,67,48,8],[341,51,74,7],[366,51,95,6]],
+[[332,57,65,5],[340,38,76,4],[357,26,84,3]],
+[[261,73,-8,8],[236,63,-32,8],[212,48,-55,7],[198,26,-62,6],[178,17,-68,5]],
+[[255,94,-5,3.3],[281,100,4,3],[306,110,12,2.5],[328,105,22,2],[338,93,28,1.5]],
+[[227,121,-2,5],[262,144,-28,4.6],[296,151,-46,4],[318,164,-51,3.5],[351,162,-62,3.3]],
+[[181,143,4,2.8],[190,165,-22,2.4],[214,176,-46,2],[243,180,-58,1.3]],
+[[201,172,-33,1.7],[207,185,-44,1.5],[222,197,-47,.8]],
+[[145,168,7,4.1],[121,167,2,3.9],[90,153,-5,3.6],[77,134,-10,3.4],[55,126,-14,3]],
+[[92,154,-4,1.6],[73,159,-7,1.4],[59,155,-6,.8]],
+[[183,249,-2,3.3],[184,274,26,2.9],[159,291,42,2.4],[151,306,54,1.3]],
+[[179,280,31,2],[184,297,44,1.5],[199,312,52,1]],
+[[232,246,-17,3.2],[258,231,-23,2.8],[281,234,-25,2.2],[301,224,-32,1.3]],
+[[260,231,-22,1.9],[277,212,-32,1.5],[296,207,-37,.9]],
+[[258,231,-23,2.1],[270,249,-31,1.5],[289,261,-37,.8]],
+[[269,369,53,2.4],[253,384,60,1.6],[233,391,68,.9]]
+];
+const sites=[[264,365,46],[236,245,-17],[184,250,0],[132,200,8],[146,167,6],[182,143,2],[227,121,-2],[254,94,-5],[261,73,-8]];
+const bumps=[[257,383,58],[251,233,-17],[183,266,17],[147,195,-6],[133,153,6],[181,158,-11],[239,137,-14],[268,101,4],[265,55,-6]];
+// Color belongs to the sampled vessel in three dimensions, independent of camera angle.
+const media={
+ cervical:'#62bfe3',petrous:'#aacd75',cavernous:'#ffec12',paraophthalmic:'#f3b566',
+ pcom:'#f47d60',ach:'#da7489',terminus:'#c6007e',distal:'#dedee3',target:'#ff932d'
+};
+const modelKey=[['cervical','Cervical'],['petrous','Petrous'],['cavernous','Cavernous'],['paraophthalmic','Paraophthalmic'],['pcom','Posterior communicating'],['ach','Anterior choroidal'],['terminus','Terminus']];
+const siteColors=['petrous','cavernous','cavernous','paraophthalmic','paraophthalmic','paraophthalmic','pcom','ach','terminus'].map(k=>media[k]);
+const keys3d=Object.keys(media),materialId=Object.fromEntries(keys3d.map((key,i)=>[key,i+1]));
+const tones=[null,...keys3d.map(k=>media[k].slice(1).match(/../g).map(s=>parseInt(s,16)))];
+// Continuous position on the main spline, then individual daughter paths in branch order.
+const trunkBands=[[1.63,'cervical'],[5.10,'petrous'],[12.38,'cavernous'],[16.05,'paraophthalmic'],[17.35,'pcom'],[18.49,'ach'],[Infinity,'terminus']];
+const daughterColors=['distal','distal','distal','ach','pcom','paraophthalmic','paraophthalmic','paraophthalmic','paraophthalmic','cavernous','cavernous','cavernous','cavernous','cavernous','petrous'];
+function surfaceId(path,u){
+ if(path===0)return materialId[trunkBands.find(b=>u<b[0])[1]];
+ if((path===1||path===3)&&u<.7)return materialId.terminus;
+ return materialId[daughterColors[path-1]]
+}
+function sampleCurve(pts,path){
+ let line=[];
+ for(let i=0;i<pts.length-1;i++){
+  let a=pts[Math.max(0,i-1)],b=pts[i],c=pts[i+1],d=pts[Math.min(pts.length-1,i+2)];
+  let n=Math.ceil(Math.hypot(...b.map((v,j)=>v-c[j]))*2.15);
+  for(let k=0;k<n;k++){
+   let t=k/n;
+   const sample=b.map((v,j)=>.5*(2*v+(-a[j]+c[j])*t+(2*a[j]-5*v+4*c[j]-d[j])*t*t+(-a[j]+3*v-3*c[j]+d[j])*t*t*t));
+   sample.surface=surfaceId(path,i+t);line.push(sample);
+  }
+ }
+ const end=pts.at(-1).slice();end.surface=surfaceId(path,pts.length-1);line.push(end);return line
+}
+const paths=[knots,...branches].map(sampleCurve);
+const colorNames={cervical:'Blue',petrous:'Green',cavernous:'Yellow',paraophthalmic:'Amber',pcom:'Coral',ach:'Pink',terminus:'Magenta',distal:'Light gray',target:'Orange'};
+const colorTitles={...Object.fromEntries(modelKey),distal:'Distal branches',target:'Revealed finding'};
+const segmentButtons=new Map();
+let pinnedSegment='',previewSegment='',trackedSegment='',surfaceMap=null;
+function clearSegment(){
+ pinnedSegment=previewSegment='';trackSegment('')
+}
+function trackSegment(key){
+ if(!labels)key='';
+ if(trackedSegment===key)return;
+ trackedSegment=key;
+ for(const [k,b] of segmentButtons)b.classList.toggle('linked',k===key);
+ $('tree').title=key?colorTitles[key]+' · '+colorNames[key]:''
+}
+function buildSegmentKey(){
+ const box=$('segmentKey'),rows=document.createElement('div');rows.className='keyRows';
+ box.replaceChildren();box.append(rows);
+ for(let group of [modelKey.slice(0,4),modelKey.slice(4)]){
+  let row=document.createElement('div');row.className='keyRow';rows.append(row);
+  for(let [key,name] of group){
+   const b=document.createElement('button');
+   b.type='button';b.dataset.segment=key;b.innerHTML='<i aria-hidden="true" style="background:'+media[key]+'"></i>'+name;
+   b.setAttribute('style','--swatch:'+media[key]);
+   b.setAttribute('aria-label',name+' · '+colorNames[key]);
+   b.title=colorNames[key]+' · '+name+' · Click to highlight or clear';
+   b.onpointerenter=e=>{if(e.pointerType==='mouse'){previewSegment=key;drawModel()}};
+   b.onpointerleave=()=>{if(previewSegment===key){previewSegment='';drawModel()}};
+   b.onclick=()=>{pinnedSegment=pinnedSegment===key?'':key;previewSegment='';drawModel()};
+   b.onkeydown=e=>{if(e.key==='Escape'){clearSegment();drawModel()}};
+   segmentButtons.set(key,b);row.append(b)
+  }
+ }
+}
+function buildPins(){
+ buildSegmentKey();
+ labelsAt.forEach(([side,y,name],j)=>{
+  let b=document.createElement('button');b.className='pin';b.dataset.side=side;
+  b.innerHTML='<b style="--tint:'+siteColors[j]+'">'+(j+1)+'</b><span>'+name+'</span>';b.title=cases[j][0];b.setAttribute('aria-label',cases[j][0]);
+  b.onclick=()=>openModelSite(j);b.onpointerenter=()=>{hover=j;drawModel()};b.onpointerleave=()=>{hover=-1;drawModel()};
+  $('pins').append(b);pins.push(b)
+ })
+}
+function drawModel(){
+ $('segmentKey').hidden=!labels;
+ const focusSegment=labels?materialId[previewSegment||pinnedSegment]:0;
+ for(let [k,b] of segmentButtons)b.setAttribute('aria-pressed',k===pinnedSegment);
+
+ let canvas=$('tree'),W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
+ let scale=Math.min(H/468,W/428),cen=W*.498,mid=H*.50,ang=yaw*Math.PI/180,c=Math.cos(ang),s=Math.sin(ang);
+ const project=([x,y,z,r])=>[cen+scale*((x-215)*c+z*s),mid+(y-225)*scale,scale*(z*c-(x-215)*s),scale*r];
+ const f=Math.min(2,Math.max(1.5,devicePixelRatio||1),1100/H), w=canvas.width=Math.round(W*f),h=canvas.height=Math.round(H*f),ctx=canvas.getContext('2d');
+ const zbuf=new Float32Array(w*h).fill(-999),mat=new Uint8Array(w*h);
+ function bead(point,material){
+  let [x,y,z,r]=project(point).map(a=>a*f);r=Math.max(.85,r);
+  for(let b=Math.max(0,Math.ceil(y-r));b<=Math.min(h-1,y+r);b++){
+   let q=r*r-(b-y)**2,dx=Math.sqrt(q),end=Math.min(w-1,x+dx);
+   for(let a=Math.max(0,Math.ceil(x-dx));a<=end;a++){
+    let j=a+b*w,d=z+Math.sqrt(q-(a-x)**2);
+    if(d>zbuf[j]){zbuf[j]=d;mat[j]=material}
+   }
+  }
+ }
+ for(let path of paths)for(let pt of path)bead(pt,pt.surface);
+ let selected=(mode==='challenge'&&!graded)||mystery?-1:activeSite();
+ if(selected>=0&&showTarget){let n=selected;let rr=[13,8,7,8,9,8,10,8,11][n];let p=sites[n],b=bumps[n];for(let j=0;j<=24;j++)bead([...p.map((x,k)=>x+(b[k]-x)*j/24),(bonusActive?8.8-7.5*(j/24):rr*(.59+.41*(j/24)**3))],materialId.target)}
+ surfaceMap={mat,w,h,W,H};
+ const pixels=ctx.createImageData(w,h),buf=pixels.data;
+ for(let i=w;i<w*(h-1);i++){
+  if(!mat[i])continue;
+  let x=(zbuf[i-1]-zbuf[i+1])/2,y=(zbuf[i-w]-zbuf[i+w])/2,inv=1/Math.hypot(x,y,1);
+  let lit=Math.max(0,(-.44*x-.59*y+.675)*inv),rim=(1-inv)**2,gloss=Math.pow(Math.max(0,(-.119*x-.105*y+.9873)*inv),47);
+  const tone=tones[mat[i]],depth=clamp(.98+.0009*zbuf[i]/f,.82,1.08);
+  const diffuse=depth*(.49+.58*lit),shine=gloss*.45+rim*.11,high=shine*255;
+  for(let k=0;k<3;k++)buf[4*i+k]=tone[k]*diffuse*(1-shine)+high;
+  buf[4*i+3]=focusSegment&&mat[i]!==focusSegment&&mat[i]!==materialId.target?70:255
+ }
+ ctx.putImageData(pixels,0,0);ctx.scale(f,f);
+ if(rings){
+  for(let [a,b,col,txt] of [[131,211,'#9acadd','Proximal'],[139,182,'#a5f5e3','Distal']]){
+   let [tx,ty]=project([a,b,7]);ctx.save();ctx.translate(tx,ty);ctx.rotate(.26*c);ctx.strokeStyle=col;ctx.fillStyle=col+'28';ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(0,0,29*scale,8*scale,0,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+   ctx.font='500 11px '+getComputedStyle(document.body).fontFamily;ctx.fillStyle=col;ctx.shadowBlur=5;ctx.shadowColor='black';ctx.fillText(txt,tx+31*scale,ty+6);ctx.shadowBlur=0
+  }
+ }
+ let lines='',map=$('leaders');map.setAttribute('viewBox','0 0 '+W+' '+H);
+ spots=sites.map((pt,j)=>{
+  let active=selected===j,picked=mode==='challenge'&&choice===j, color=active?'#ffce70':picked?(graded?'#ff9389':'#c6a7ff'):hover===j?'#e2ceff':'#999bb4';
+  let [x,y]=project(active&&showTarget?bumps[j]:pt),[side,pos,name]=labelsAt[j],B=pins[j],right=side==='r';
+  B.querySelector('span').hidden=!labels;B.style.top=H*pos+'px';B.style[right?'right':'left']=Math.max(3,W*.018)+'px';
+  B.classList.toggle('sel',active);B.classList.toggle('pick',picked&&!graded);B.classList.toggle('wrong',picked&&graded&&!active);
+  B.hidden=false;B.disabled=editing;
+  B.querySelector('span').innerHTML=j===1&&W>475?'Meningohypophyseal<br>trunk':j===3&&W<460?'Para-<br>ophthalmic':name;
+  let start=right?B.offsetLeft-2:B.offsetLeft+B.offsetWidth+2,end=start+(right?-1:1)*Math.min(25,Math.abs(start-x)*.34),lineY=H*pos;
+  lines+='<path d="M'+start+' '+lineY+'H'+end+'L'+x+' '+y+'" stroke="'+color+'" stroke-opacity="'+(active||picked||hover===j?1:.58)+'" stroke-width="'+(active?1.65:1)+'"/>';
+  if((active&&showTarget)||picked||hover===j)lines+='<circle cx="'+x+'" cy="'+y+'" r="'+Math.max(10,16*scale)+'" stroke="'+color+'" stroke-width="1.7"/>';
+  lines+='<circle cx="'+x+'" cy="'+y+'" r="'+(active?4:3.25)+'" fill="'+(active?'#fff4ce':siteColors[j])+'" stroke="'+(active?'#754110':'#242133')+'" stroke-width="1.4"/>';
+  return [x,y]
+ });
+ map.innerHTML=lines;$('angle').value=yaw;$('deg').textContent=Math.round(yaw)+'°';
+ $('labels').setAttribute('aria-pressed',labels);$('rings').setAttribute('aria-pressed',rings)
+}
+function modelSurfaceAt(x,y){
+ const m=surfaceMap;
+ if(!m||x<0||x>=m.W||y<0||y>=m.H)return '';
+ const i=Math.floor(y*m.h/m.H)*m.w+Math.floor(x*m.w/m.W);
+ return keys3d[m.mat[i]-1]||''
+}
+function closestSite(x,y){
+ // Very close branch origins can project together. A painted sac belongs to its own finding.
+ if(showTarget&&modelSurfaceAt(x,y)==='target')return activeSite();
+ let which=-1,d=18;
+ spots.forEach(([a,b],i)=>{let r=Math.hypot(x-a,y-b);if(r<d){d=r;which=i}});return which
+}
+function setYaw(a){yaw=(a+540)%360-180;drawModel()}
+$('tree').onpointerdown=e=>{
+ if(e.button!==0||treeDrag)return;
+ e.currentTarget.setPointerCapture(e.pointerId);trackSegment('');
+ treeDrag={x:e.offsetX,y:e.offsetY,yaw,pointer:e.pointerId,moved:false}
+};
+$('tree').onpointermove=e=>{
+ if(treeDrag){
+  if(e.pointerId!==treeDrag.pointer)return;
+  const dx=e.offsetX-treeDrag.x,dy=e.offsetY-treeDrag.y;
+  if(Math.hypot(dx,dy)>=5)treeDrag.moved=true;
+  if(treeDrag.moved)setYaw(treeDrag.yaw+dx*.82);
+  return
+ }
+ if(labels)trackSegment(modelSurfaceAt(e.offsetX,e.offsetY));
+ const h=closestSite(e.offsetX,e.offsetY);
+ if(h!==hover){hover=h;$('tree').style.cursor=h>=0?'pointer':'grab';drawModel()}
+};
+$('tree').onpointerup=e=>{
+ const g=treeDrag;if(!g||g.pointer!==e.pointerId)return;
+ treeDrag=null;
+ if(g.moved||Math.hypot(e.offsetX-g.x,e.offsetY-g.y)>=5)return;
+ const j=closestSite(e.offsetX,e.offsetY);if(j>=0)openModelSite(j)
+};
+$('tree').onpointercancel=()=>{treeDrag=null;trackSegment('')};
+$('tree').onpointerleave=()=>{trackSegment('');if(hover!==-1){hover=-1;drawModel()}};
+$('angle').oninput=e=>{yaw=+e.target.value;drawModel()};
+$('home').onclick=()=>{clearSegment();setYaw(0)};$('labels').onclick=()=>{clearSegment();labels=!labels;drawModel()};$('rings').onclick=()=>{rings=!rings;drawModel()};
+
+let id=0,mode='explore',editing=false,graded=false,choice=-1,mark=null,showTarget=false,tool='mark',sl=1,kind='ax',windowW=337,windowC=131,zoom=1,panX=0,panY=0,spin=0,centerZ=1,drag=null,vol=null,current=null,token=0;
+let bonusActive=false,bonusResult=null,inverted=false;
+const activeSite=()=>bonusActive?2:id;
+const currentCase=()=>bonusActive?bonusInfo:cases[id];
+const data=()=>bonusActive?D[7].bonus:D[id], can=$('img'), cache=new Map();
+let toastTimer,peak=null,proj=null,unit=1,tx=0,ty=0,hotTimer;
+function toast(str,delay=2900){
+ $('toast').textContent=str;$('toast').hidden=!str;clearTimeout(toastTimer);
+ if(str)toastTimer=setTimeout(()=>$('toast').hidden=true,delay)
+}
+const studyFiles=[["stacks/series-01-cbb92d136a.bin","cbb92d136a0e7b866b89c519138605f6ac49de33644162f4c450803dae31fade"],["stacks/series-02-500fec67d6.bin","500fec67d6e3cb01436a9d4db2ecb86c7cbefb8d535c43ebd5f3c7339b9f4f29"],["stacks/series-03-5984e16bcc.bin","5984e16bccb9e377eb858969a961d1a33b96fee5194d97c392bde61b7d361735"],["stacks/series-04-07b6542610.bin","07b654261010fc2bc14dd9d979df70d60c86d4681236df7aa15b2c526e6a819b"],["stacks/series-05-bc33a032d7.bin","bc33a032d71aef7154c01fbe0593eb9e10329a1731763a5fabeb259d5f29636e"],["stacks/series-06-f2efa80cee.bin","f2efa80ceee62ee471f9350bae3b3138a01e369970b3c02c7e5f8d425780fd59"],["stacks/series-07-8a31e1cb77.bin","8a31e1cb777675871253318f4c8c727206c17c286c4d19529f34933b03e26fd2"],["stacks/series-08-cd74d2d4a3.bin","cd74d2d4a3988819affbc8a032580899e56d3d836123a95d7712553740855c29"],["stacks/series-09-17e6d0c036.bin","17e6d0c0368c80ba4a845c973094706a8e4906ba2ff96770ae7b7e584ca4c4fb"]];
+const pendingStudies=new Map();
+async function studyBytes(j){
+ const inline=$('v'+j);
+ if(inline){
+  const str=inline.textContent;
+  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(str);
+  const raw=atob(str),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  return bytes
+ }
+ if(pendingStudies.has(j))return pendingStudies.get(j);
+ const task=(async()=>{
+  const [file,digest]=studyFiles[j];
+  const r=await fetch(file,{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw Error('MRA not available');
+  const bytes=new Uint8Array(await r.arrayBuffer());
+  if(globalThis.crypto?.subtle){
+   const hash=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+   if(hash!==digest)throw Error('MRA integrity check failed')
+  }
+  return bytes
+ })();
+ pendingStudies.set(j,task);
+ try{return await task}finally{pendingStudies.delete(j)}
+}
+async function volume(j){
+ if(cache.has(j))return cache.get(j);
+ const bytes=await studyBytes(j);
+ let unpack=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+ let raw=new Uint8Array(await new Response(unpack).arrayBuffer()),n=D[j].w*D[j].h*D[j].n;
+ if(raw.length!==n*2)throw Error('Invalid pixel count');
+ let a=new Uint16Array(n);for(let i=0;i<n;i++)a[i]=raw[i]+256*raw[i+n];
+ if(cache.size>=3)cache.delete(cache.keys().next().value);cache.set(j,a);return a
+}
+async function load(j,bonus=false,fromModel=false){
+ cancelGesture();clearSegment();bonusActive=j===7&&bonus;inverted=false;
+ let t=++token;id=j;vol=null;current=null;kind='ax';tool='mark';drag=null;spin=0;
+ if(!fromModel){nativeScale=false;zoom=1;panX=panY=0}
+ sl=fromModel?data().key:1;centerZ=sl;[windowW,windowC]=vesselWindows[id];mark=null;choice=-1;graded=false;showTarget=false;toast('');
+ $('tl').textContent=$('mag').textContent=$('br').textContent=$('counter').textContent='';
+ $('busy').hidden=false;$('busy').textContent='Opening MRA…';refresh();
+ try{let v=await volume(j);if(t!==token)return;vol=v;$('busy').hidden=true;footer();if(fromModel)showModelSlice();else render()}
+ catch(err){
+  if(t!==token)return;
+  $('busy').textContent='Unable to load this MRA. Check your connection.';
+  const retry=document.createElement('button');retry.className='outline';retry.textContent='Retry';
+  retry.onclick=()=>load(j,bonus,fromModel);$('busy').append(retry)
+ }
+}
+function createPlane(){
+ const d=data(),{w,h,n,ps,dz}=d,frame=w*h;
+ if(kind==='ax'){
+  peak=null;proj=null;
+  return {w,h,pix:vol.subarray((sl-1)*frame,sl*frame),ratio:1}
+ }
+ if(kind==='mip'){
+  const half=Math.round(parseFloat($('slab').value)/dz/2-.5),lo=Math.max(1,sl-half),hi=Math.min(n,sl+half);
+  let pix=new Uint16Array(frame);peak=new Uint16Array(frame);proj=null;
+  for(let k=lo;k<=hi;k++){let j=(k-1)*frame;for(let i=0;i<frame;i++)if(vol[j+i]>pix[i]){pix[i]=vol[j+i];peak[i]=k}}
+  return {w,h,pix,ratio:1,lo,hi}
+ }
+ // Orthographic maximum intensity projection. Each detector pixel retains the source voxel of maximum signal.
+ const c=Math.cos(spin*Math.PI/180),s=Math.sin(spin*Math.PI/180),R=Math.floor(Math.min(w,h)*.49);
+ const size=R*2+1,count=Math.min(n,Math.round(65/dz)),lo=clamp(centerZ-1-Math.floor(count/2),0,n-count);
+ let pix=new Uint16Array(size*count);peak=new Uint32Array(pix.length);proj={c,s,R,lo,count};
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  let u=x+.5-w/2,v=y+.5-h/2;if(u*u+v*v>R*R)continue;
+  let col=R+Math.round(u*c+v*s),idx=lo*frame+y*w+x;
+  for(let point=(count-1)*size+col;point>=0;point-=size,idx+=frame){
+   if(vol[idx]>pix[point]){pix[point]=vol[idx];peak[point]=idx}
+  }
+ }
+ return {w:size,h:count,pix,ratio:dz/ps}
+}
+function projected(x,y,k){
+ if(kind!=='rot')return [x,y];
+ const {c,s,R,lo,count}=proj,d=data();
+ return [R+.5+(x-d.w/2)*c+(y-d.h/2)*s,count+lo-k+.5]
+}
+function pixelToSource(x,y){
+ const d=data(),a=Math.floor(x),b=Math.floor(y),idx=b*current.w+a;
+ if(x<0||y<0||x>=current.w||y>=current.h)return null;
+ if(kind==='ax')return [x,y,sl];
+ if(!current.pix[idx])return null;
+ if(kind==='mip')return [x,y,peak[idx]];
+ let q=peak[idx];return [q%d.w+.5,Math.floor(q/d.w)%d.h+.5,Math.floor(q/(d.w*d.h))+1]
+}
+function render(rebuild=true){
+ if(!vol)return;
+ const d=data(),W=can.clientWidth,H=can.clientHeight;
+ if(!W||!H)return;
+ if(rebuild||!current)current=createPlane();
+ const {w,h,pix,ratio}=current;
+ let f=devicePixelRatio||1;if(can.width!==Math.round(W*f))can.width=Math.round(W*f);if(can.height!==Math.round(H*f))can.height=Math.round(H*f);
+ const ctx=can.getContext('2d');ctx.setTransform(f,0,0,f,0,0);ctx.shadowBlur=0;ctx.clearRect(0,0,W,H);
+ const fit=Math.min(W/w,H/(h*ratio));if(nativeScale)zoom=1/(f*fit);unit=fit*zoom;
+ tx=(W-w*unit)/2+panX;ty=(H-h*unit*ratio)/2+panY;
+ if(nativeScale){tx=Math.round(tx*f)/f;ty=Math.round(ty*f)/f}
+ drawGrayscale(ctx,f);
+ $('native').hidden=kind==='rot';$('native').setAttribute('aria-pressed',nativeScale);
+ $('sampling').textContent=nativeScale||displayMode==='pixels'?'Pixels':'Detail';
+ $('sampling').title=(nativeScale||displayMode==='pixels'?'Switch to interpolated detail':'Show individual source pixels')+' · '+w+' × '+h+' · '+d.ps.toFixed(3)+' mm in plane';
+ ctx.shadowBlur=3;ctx.shadowColor='black';ctx.lineWidth=1.4;
+ function point(x,y,k){let [a,b]=projected(x,y,k);return [tx+a*unit,ty+b*unit*ratio]}
+ const inView=k=>kind==='ax'?k===sl:kind==='mip'?k>=current.lo&&k<=current.hi:k>proj.lo&&k<=proj.lo+proj.count;
+ let idx=kind==='ax'?sl:clamp(d.key,kind==='rot'?proj.lo+1:current.lo,kind==='rot'?proj.lo+proj.count:current.hi),roi=d.roi[idx];
+ const gold='#ffcf70';
+ if((showTarget||editing)&&roi){
+  let [x,y,rx,ry]=roi,[a,b]=point(x,y,idx);ctx.strokeStyle=gold;
+  let r=Math.max(rx,ry)*unit;
+  if(editing){ctx.beginPath();ctx.ellipse(a,b,rx*unit,ry*unit,0,0,TAU);ctx.stroke();ctx.fillStyle='#ffbb4930';ctx.fill()}
+  else{
+   r=Math.max(12,r+5);ctx.beginPath();for(let i=0;i<4;i++)ctx.arc(a,b,r,i*Math.PI/2+.21,(i+1)*Math.PI/2-.21),ctx.moveTo(a+r*Math.cos((i+1)*Math.PI/2+.21),b+r*Math.sin((i+1)*Math.PI/2+.21));ctx.stroke();
+   let dir=a<W*.5?-1:1,vy=b>H*.6?-1:1;ctx.beginPath();ctx.moveTo(a+dir*r*.72,b+vy*r*.72);ctx.lineTo(a+dir*(r*.72+23),b+vy*(r*.72+23));ctx.lineTo(a+dir*(r*.72+43),b+vy*(r*.72+23));ctx.stroke()
+  }
+ }
+ if(mark&&inView(mark[2])){
+  let [a,b]=point(...mark);ctx.strokeStyle=graded?(hit(mark)?'#56f5c6':'#ff806f'):'#78ddff';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(a,b,5,0,TAU);ctx.stroke();ctx.beginPath();
+  for(let [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){ctx.moveTo(a+7*x,b+7*y);ctx.lineTo(a+13*x,b+13*y)}ctx.stroke()
+ }
+ ctx.fillStyle='#f6f6ff';ctx.font='600 13px ui-monospace,monospace';ctx.textAlign='center';
+ if(kind!=='rot'){ctx.fillText('R',17,H/2);ctx.fillText('L',W-17,H/2)}
+ else if(spin%180===0){ctx.fillText(spin===0?'R':'L',17,H/2);ctx.fillText(spin===0?'L':'R',W-17,H/2)}
+ let mm=unit/d.ps*10>W*.19?5:10,sz=unit/d.ps*mm;
+ ctx.strokeStyle='#d5dae6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(16,H-21);ctx.lineTo(16+sz,H-21);for(let x of [16,16+sz]){ctx.moveTo(x,H-25);ctx.lineTo(x,H-17)}ctx.stroke();
+ ctx.fillStyle='#dee1ef';ctx.font='11px ui-monospace,monospace';ctx.textAlign='left';ctx.fillText(mm+' mm',16,H-30);
+ $('tl').innerHTML=kind==='ax'?'AXIAL MRA':kind==='mip'?'MIP · '+current.lo+' to '+current.hi:'ROTATING MIP<br>'+ (proj.lo+1)+' to '+(proj.lo+proj.count);
+ $('mag').textContent=nativeScale?'':zoom.toFixed(1)+'×';
+ $('bl').textContent='';
+ if(kind==='rot'&&Math.abs(spin)!==180&&spin!==0){
+  const dir=Math.abs(spin)===90?'':(Math.abs(spin)<90?'R':'L');
+  ctx.fillText(dir+(spin>0?'A':'P'),20,H/2);
+  ctx.fillText((dir==='R'?'L':dir==='L'?'R':'')+(spin>0?'P':'A'),W-20,H/2)
+ }$('br').textContent='W '+Math.round(windowW)+'   L '+Math.round(windowC);
+ $('counter').textContent=kind==='rot'?spin+'°':sl+' / '+d.n;
+ let r=$('scrub');r.min=kind==='rot'?-180:1;r.max=kind==='rot'?180:d.n;r.value=kind==='rot'?spin:sl;
+ $('back').disabled=+r.value===+r.min;$('forward').disabled=+r.value===+r.max;
+ if(inverted&&kind!=='rot')$('mag').textContent+=' · INV';
+ drawFeedback(ctx,W,H);
+ if(editing)editUI()
+}
+function updateTools(){
+ let hidden=(mode==='challenge'&&!graded)||mystery;
+ for(let k of ['ax','mip','rot','mark','pan','zoomTool','level','target'])$(k).setAttribute('aria-pressed',k===kind||k===tool||(k==='target'&&showTarget));
+ $('target').title=showTarget?'Hide target (T)':'Reveal target on the key slice (T)';$('key').hidden=hidden;$('inspect').hidden=hidden;$('target').hidden=hidden||editing;$('slab').hidden=kind!=='mip';
+ $('rot').disabled=$('mip').disabled=editing;
+ updateCursor()
+}
+function view(k){
+ if(!vol||editing&&k!=='ax')return;cancelGesture();
+ if(k==='rot'&&kind!=='rot'){centerZ=sl;spin=0}
+ if(k==='rot'||kind==='rot'){nativeScale=false;panX=panY=0;zoom=1}
+ kind=k;updateTools();render();
+ toast('');if(kind==='rot')toast('Drag to rotate. Click a bright point to open its peak source slice.',4400);
+ if(kind==='mip')toast('Click a vessel to open its peak source slice.',3500)
+}
+function seek(k){
+ if(!vol)return;
+ if(kind==='rot')spin=clamp(Math.round(k),-180,180);
+ else sl=clamp(Math.round(k),1,data().n);render()
+}
+function step(n){seek(kind==='rot'?spin+n*3:sl+n)}
+function jump(k,reset=false){
+ if(!vol)return;
+ toast('');
+ if(reset||kind==='rot'){nativeScale=false;zoom=1;panX=panY=0}
+ kind='ax';sl=k;tool='mark';updateTools();render()
+}
+// Limit gestures at the image edge without changing the stored pan when another stack is drawn.
+function setViewOffset(x,y,scale=unit){
+ if(!current)return;
+ const maxX=current.w*scale*.48,maxY=current.h*current.ratio*scale*.48;
+ panX=clamp(x,-maxX,maxX);panY=clamp(y,-maxY,maxY)
+}
+function zoomBy(f,x=can.clientWidth/2,y=can.clientHeight/2){
+ nativeScale=false;let old=zoom;zoom=clamp(zoom*f,.025,15);let r=zoom/old;
+ if(current)setViewOffset(panX*r+(x-can.clientWidth/2)*(1-r),panY*r+(y-can.clientHeight/2)*(1-r),Math.min(can.clientWidth/current.w,can.clientHeight/(current.h*current.ratio))*zoom);
+ render(false)
+}
+function usePoint(x,y){
+ if(!vol||!current)return;
+ let p=pixelToSource((x-tx)/unit,(y-ty)/unit/current.ratio);
+ if(!p){toast('Click inside the image.');return}
+ if(kind!=='ax'){jump(p[2]);panX=(data().w/2-p[0])*unit;panY=(data().h/2-p[1])*unit;render(false);toast('Source slice '+sl+' · Click to mark the finding.');return}
+ if(editing){placeROI(p);return}
+ if(id===7&&!mystery&&mode==='explore'&&hit(p,bonusActive?D[7]:D[7].bonus)){
+  bonusActive=!bonusActive;drawModel();footer()
+ }
+ if(mode==='challenge'&&graded){toast('Use Next to continue.');return}
+ mark=p;
+ if(mode==='explore'){
+  showTarget=hit(p);updateTools();if(!showTarget)drawModel();
+  if(showTarget){
+   if(document.body.classList.contains('focus'))toggleFocus();
+   mystery=false;updateTools();footer();toast('Matched · '+currentCase()[1]);drawModel();
+   pins[activeSite()].animate([{boxShadow:'0 0 0 0 #ffcf70'},{boxShadow:'0 0 0 14px #ffcf7000'}],{duration:820,iterations:2});
+   if(innerWidth<935)$('space').scrollIntoView({behavior:'smooth',block:'center'})
+  }else toast(mystery?'Outside the marked region. Try another location.':'Outside the marked region. Use Target to reveal the finding.')
+ }else{toast('Mark placed on slice '+sl+'. Select a site on the model.');footer()}
+ render(false)
+}
+function toggleFocus(){document.body.classList.toggle('focus');requestAnimationFrame(()=>{drawModel();render(false)})}
+$('focusBtn').onclick=toggleFocus;
+$('in').onclick=()=>zoomBy(1.4);$('out').onclick=()=>zoomBy(1/1.4);
+$('reset').onclick=()=>{cancelGesture();inverted=false;nativeScale=false;[windowW,windowC]=vesselWindows[id];zoom=1;panX=panY=spin=0;tool='mark';updateTools();render()};
+$('slab').onchange=()=>render();$('scrub').oninput=e=>seek(+e.target.value);
+$('back').onclick=()=>step(-1);$('forward').onclick=()=>step(1);
+$('key').onclick=()=>{if(mode==='explore')mark=null;jump(data().key,true)};
+function showModelSlice(){
+ if(!vol)return;
+ cancelGesture();toast('');
+ if(mode==='explore')mark=null;
+ kind='ax';sl=data().key;centerZ=sl;
+ updateTools();render();
+ if(innerWidth<935)$('right').scrollIntoView({behavior:'smooth',block:'center'})
+}
+function inspectFinding(){
+ if(!vol)return;
+ cancelGesture();toast('');
+ const d=data(),[x,y]=d.roi[d.key];
+ kind='ax';sl=d.key;centerZ=sl;tool='mark';nativeScale=false;
+ updateTools();
+ // Only the explicit Inspect command magnifies and centers the finding.
+ zoom=clamp(Math.min(d.h/50,d.h*d.ps/30),2.05,3.2);
+ const pitch=Math.min(can.clientWidth/d.w,can.clientHeight/d.h)*zoom;
+ panX=(d.w/2-x)*pitch;panY=(d.h/2-y)*pitch;render();
+}
+$('inspect').onclick=()=>inspectFinding();
+$('target').onclick=()=>{if(!vol)return;showTarget=!showTarget;drawModel();if(showTarget){jump(data().key,true)}else{updateTools();render(false)}};
+for(let k of ['ax','mip','rot'])$(k).onclick=()=>view(k);
+for(let k of ['pan','level','mark','zoomTool'])$(k).onclick=()=>chooseTool(k);
+document.addEventListener('keydown',e=>{
+ if($('dlg').open||$('reader').open||e.ctrlKey||e.metaKey||e.altKey||['SELECT','INPUT'].includes(e.target.tagName))return;
+ const k=e.key.toLowerCase();
+ if(k==='arrowdown'||k==='arrowright'){e.preventDefault();step(k==='arrowdown'&&kind!=='rot'?-1:1)}
+ if(k==='arrowup'||k==='arrowleft'){e.preventDefault();step(k==='arrowup'&&kind!=='rot'?1:-1)}
+ if(k==='.'&&!e.repeat)flipImage();
+ if(k==='a'&&!e.repeat)chooseTool('auto');
+ if(k==='escape'&&tool!=='mark'){chooseTool('mark');return}
+ let action={v:'zoomTool',m:'mark',p:'pan',w:'level',r:'reset',f:'focusBtn','+':'in','=':'in','-':'out',k:'key',t:'target',z:'inspect'}[k];
+ if(action&&!$(action).hidden)$(action).click();
+ if(k==='escape'&&document.body.classList.contains('focus'))toggleFocus();
+ if(/^[1-9]$/.test(k))selectSite(+k-1)
+});
+
+// Native 16-bit source planes. Resample once, then apply the window at the screen pixel.
+// The cubic segment is constrained by the two bracketing samples on each axis.
+const vesselWindows=[[410,213],[523,269],[897,449],[622,314],[1100,660],[416,216],[340,182],[367,187],[375,206]];
+let displayMode='detail',nativeScale=false,outputImage=null,rowBuffer=null;
+function cubic(a,b,c,d,t){
+ let val=b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
+ return b<c?Math.min(c,Math.max(b,val)):Math.min(b,Math.max(c,val))
+}
+function drawGrayscale(ctx,f){
+ const {w,h,pix,ratio}=current,dx=unit*f,dy=unit*ratio*f;
+ const x0=tx*f,y0=ty*f;
+ const xMin=Math.max(0,Math.ceil(x0-.5)),yMin=Math.max(0,Math.ceil(y0-.5));
+ const nx=Math.min(can.width,Math.ceil(x0+w*dx-.5))-xMin,ny=Math.min(can.height,Math.ceil(y0+h*dy-.5))-yMin;
+ if(nx<=0||ny<=0)return;
+ const low=windowC-windowW/2,m=255/windowW,neg=inverted&&kind!=='rot';
+ const gain=neg?-m:m,offset=neg?255+low*m:-low*m;
+ if(!outputImage||outputImage.width!==nx||outputImage.height!==ny)outputImage=ctx.createImageData(nx,ny);
+ const rgba=outputImage.data;
+ if(displayMode==='pixels'||nativeScale){
+  let at=0;
+  for(let j=0;j<ny;j++){
+   const row=clamp(Math.floor((yMin+j+.5-y0)/dy),0,h-1)*w;
+   for(let i=0;i<nx;i++){
+    let v=pix[row+clamp(Math.floor((xMin+i+.5-x0)/dx),0,w-1)]*gain+offset;
+    rgba[at++]=v;rgba[at++]=v;rgba[at++]=v;rgba[at++]=255
+   }
+  }
+ }else{
+  // Separable, rolling row cache retains precision without allocating a zoomed volume.
+  if(!rowBuffer||rowBuffer.length!==4*nx)rowBuffer=new Float32Array(4*nx);
+  const rows=rowBuffer,stamps=[-1,-1,-1,-1];
+  function row(y){
+   let k=clamp(y,0,h-1),slot=k&3,base=slot*nx;
+   if(stamps[slot]===k)return base;
+   stamps[slot]=k;
+   const off=k*w;
+   for(let i=0;i<nx;i++){
+    let u=clamp((xMin+i+.5-x0)/dx-.5,0,w-1),ix=Math.floor(u);
+    let p=off+ix;
+    rows[base+i]=cubic(pix[ix?p-1:p],pix[p],pix[ix+1<w?p+1:p],pix[off+Math.min(w-1,ix+2)],u-ix)
+   }
+   return base
+  }
+  let at=0;
+  for(let j=0;j<ny;j++){
+   let v=clamp((yMin+j+.5-y0)/dy-.5,0,h-1),iy=Math.floor(v),t=v-iy;
+   let a=row(iy-1),b=row(iy),c=row(iy+1),d=row(iy+2);
+   for(let i=0;i<nx;i++){
+    let g=cubic(rows[a+i],rows[b+i],rows[c+i],rows[d+i],t)*gain+offset;
+    rgba[at++]=g;rgba[at++]=g;rgba[at++]=g;rgba[at++]=255
+   }
+  }
+ }
+ ctx.putImageData(outputImage,xMin,yMin);
+}
+function actualPixels(){
+ if(!vol||!current)return;
+ nativeScale=!nativeScale;zoom=1;panX=panY=0;render(false)
+}
+function switchDisplay(){
+ if(!vol)return;
+ displayMode=nativeScale||displayMode==='pixels'?'detail':'pixels';nativeScale=false;zoom=Math.max(zoom,1);render(false)
+}
+$('native').onclick=actualPixels;$('sampling').onclick=switchDisplay;
+
+// Map the desktop viewer gestures onto pointer events. A mouse chord changes
+// e.buttons without necessarily generating another pointerdown or pointerup.
+const factory={left:'browse',right:'pan',middle:'zoomTool',both:'level',wheelFlip:false,dragFlip:false,levelFlip:false,widthFlip:false,gain:1,pitch:6,hist:true};
+const prefsKey='ica-atlas.navigation.2';
+const navNames={browse:'Browse / rotate',pan:'Pan',level:'Window / level',zoomTool:'Zoom',auto:'Window from ROI'};
+let cfg={...factory},spaceHeld=false,pending=null,wheelCarry=0,wheelTime=0,safariPinch=0;
+try{
+ const saved=JSON.parse(localStorage.getItem(prefsKey)||'null');
+ if(saved)for(const k of Object.keys(factory)){
+  if(typeof factory[k]==='boolean'&&typeof saved[k]==='boolean')cfg[k]=saved[k];
+  if(typeof factory[k]==='string'&&Object.hasOwn(navNames,saved[k]))cfg[k]=saved[k];
+  if(k==='gain'&&[.5,1,1.5,2].includes(saved[k]))cfg[k]=saved[k];
+  if(k==='pitch'&&[3,6,10,16].includes(saved[k]))cfg[k]=saved[k]
+ }
+}catch{}
+const touchPoints=new Map();
+let pinch=null;
+function cancelTap(){if(pending)clearTimeout(pending.timer);pending=null}
+function cancelGesture(){
+ cancelTap();drag=null;spaceHeld=false;touchPoints.clear();pinch=null;safariPinch=0;wheelCarry=0;
+ $('gesture').hidden=true;updateCursor()
+}
+function updateCursor(){
+ let a=drag?drag.action:spaceHeld?'pan':tool==='mark'?(kind==='rot'?'rotate':cfg.left):tool;
+ can.style.cursor=a==='pan'||a==='rotate'?(drag?'grabbing':'grab'):a==='zoomTool'?'zoom-in':a==='level'?'move':'crosshair'
+}
+function chooseTool(k){
+ cancelGesture();tool=k;updateTools();render(false);
+ toast(k==='auto'?'Drag a box to window from its pixels.':k==='level'?'Horizontal adjusts width · Vertical adjusts level':k==='zoomTool'?'Drag up to zoom in. Drag down to zoom out.':k==='pan'?'Drag to pan. Press M to navigate.':'',2100)
+}
+function flipImage(){
+ if(kind==='rot'){toast('Inversion is available on axial images and sliding MIPs.');return}
+ inverted=!inverted;render(false)
+}
+function actionsPanel(){
+ cancelGesture();
+ const d=data();
+ dialog('Image controls',
+ '<div class="ctrlGrid"><label>Width<input type="number" min="1" max="8192" id="exactW" step="any" value="'+Math.round(windowW)+'"></label><label>Level<input type="number" min="-4096" max="8192" id="exactL" step="any" value="'+Math.round(windowC)+'"></label></div>'+
+ '<div class="cmds"><button id="applyWL" class="primary">Apply W/L</button><button id="vesselWL" class="outline">Vessels</button><button id="origWL" class="outline">PACSbin '+d.win.join(' / ')+'</button><button class="outline" id="autoWL">Window from ROI</button></div>'+
+ '<h4>Left drag</h4><div class="cmds"><button class="outline" id="pickNav">Navigate</button><button class="outline" id="pickLevel">Window / level</button><button class="outline" id="pickPan">Pan</button><button class="outline" id="pickZoom">Zoom</button></div>'+
+ '<div class="cmds"><button id="inv" class="outline">'+(inverted?'Restore grayscale':'Invert grayscale')+'</button><button class="outline" id="fit">Fit image</button><button class="outline" id="clearView">Reset view</button></div>'+
+ '<p class="infoLine">Right-click or select the W/L readout to reopen this menu.</p>',[['Mouse and trackpad',controlPanel]]);
+ const close=()=>$('dlg').close();
+ function exact(){
+  let w=$('exactW').valueAsNumber,c=$('exactL').valueAsNumber;
+  if(!Number.isFinite(w)||w<1||w>8192){$('exactW').focus();return}
+  if(!Number.isFinite(c)||c< -4096||c>8192){$('exactL').focus();return}
+  windowW=w;windowC=c;close();render(false)
+ }
+ $('applyWL').onclick=exact;
+ for(let k of ['exactW','exactL'])$(k).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();exact()}};
+ $('vesselWL').onclick=()=>{[windowW,windowC]=vesselWindows[id];close();render(false)};
+ $('origWL').onclick=()=>{[windowW,windowC]=d.win;close();render(false)};
+ for(let [b,k] of Object.entries({autoWL:'auto',pickNav:'mark',pickLevel:'level',pickPan:'pan',pickZoom:'zoomTool'}))$(b).onclick=()=>{close();chooseTool(k)};
+ $('inv').disabled=kind==='rot';$('inv').onclick=()=>{close();flipImage()};
+ $('fit').onclick=()=>{close();nativeScale=false;zoom=1;panX=panY=0;render(false)};
+ $('clearView').onclick=()=>{close();$('reset').click()}
+}
+function controlPanel(){
+ cancelGesture();
+ const options=Object.entries(navNames).filter(([k])=>k!=='auto');
+ const optionsFor=(k,label,opts=options)=>'<label>'+label+'<select id="pref_'+k+'">'+opts.map(([v,name])=>'<option value="'+v+'">'+name+'</option>').join('')+'</select></label>';
+ const check=(k,label)=>'<label><input type="checkbox" id="pref_'+k+'">'+label+'</label>';
+ dialog('Mouse and trackpad',
+ '<p>Click to mark on axial images. Double-click to enlarge or restore the viewer. Right-click for image tools and exact W/L.</p>'+
+ '<h4>Mouse assignments</h4><div class="ctrlGrid">'+optionsFor('left','Left drag in Navigate')+optionsFor('right','Right drag')+optionsFor('middle','Middle drag')+optionsFor('both','Left + right drag')+
+ optionsFor('gain','Window sensitivity',[[.5,'Fine · 0.5×'],[1,'Normal · 1×'],[1.5,'Fast · 1.5×'],[2,'Fastest · 2×']])+optionsFor('pitch','Slice drag',[[3,'3 px per slice'],[6,'6 px per slice'],[10,'10 px per slice'],[16,'16 px per slice']])+'</div>'+
+ '<div class="ctrlList">'+check('wheelFlip','Reverse wheel / trackpad')+check('dragFlip','Reverse slice drag')+check('levelFlip','Reverse level direction')+check('widthFlip','Reverse width direction')+check('hist','Show W/L histogram')+'</div>'+
+ '<p class="infoLine">By default, up moves toward the head in these stacks. Drag right to widen the window and up to raise the level. Reverse the axes to match your workstation.</p>'+
+ '<h4>One-button shortcuts</h4><p><kbd>Shift</kbd> + drag for W/L · <kbd>Space</kbd> + drag to pan · <kbd>Option</kbd> on Mac or <kbd>Alt</kbd> on Windows + drag to zoom. Option/Alt-click centers a point. Hold <kbd>Cmd</kbd> or <kbd>Ctrl</kbd> to browse temporarily.</p>'+
+ '<p class="infoLine">Scroll with two fingers to browse. Pinch to zoom where supported. In 3D, the default left drag rotates the projection. Settings are stored in this browser when available.</p>'+
+ '<div class="cmds"><button class="outline" id="defaults">Visage defaults</button><button class="outline" id="imageTools">Image tools</button><button class="primary" id="savePrefs">Apply controls</button></div>');
+ function fill(v){for(let k of Object.keys(factory))$('pref_'+k)[typeof factory[k]==='boolean'?'checked':'value']=v[k]}
+ fill(cfg);$('defaults').onclick=()=>fill(factory);
+ $('imageTools').onclick=()=>{$('dlg').close();actionsPanel()};
+ $('savePrefs').onclick=()=>{
+  for(let k of Object.keys(factory)){
+   const el=$('pref_'+k);cfg[k]=typeof factory[k]==='boolean'?el.checked:typeof factory[k]==='number'?Number(el.value):el.value
+  }
+  $('dlg').close();chooseTool('mark');
+  try{localStorage.setItem(prefsKey,JSON.stringify(cfg));toast('Controls updated.')}catch{toast('Controls updated for this session.')}
+ }
+}
+$('controls').onclick=controlPanel;$('br').onclick=actionsPanel;
+function drawFeedback(ctx,W,H){
+ if(!current)return;
+ if(cfg.hist&&(drag?drag.action==='level':tool==='level')){
+  let g=current.histogram;
+  if(!g){
+   let bins=new Uint32Array(96),mx=1,top=vesselWindows[id][0]*1.7;
+   for(const v of current.pix)if(v>top)top=v;
+   for(const v of current.pix){let n=Math.floor(v*95/top);bins[n]++;mx=Math.max(mx,bins[n])}
+   g=current.histogram={bins,mx,top}
+  }
+  ctx.save();ctx.shadowBlur=0;ctx.translate(14,H-108);ctx.fillStyle='#0c0b18c9';ctx.fillRect(0,0,160,59);
+  ctx.fillStyle='#d89bff';
+  g.bins.forEach((b,i)=>ctx.fillRect(6+i*1.54,47,1.54,-41*Math.sqrt(b/g.mx)));
+  let left=clamp((windowC-windowW/2)/g.top,0,1),right=clamp((windowC+windowW/2)/g.top,0,1);
+  ctx.fillStyle='white';ctx.fillRect(6+left*148,51,Math.max(1,(right-left)*148),3);ctx.restore()
+ }
+ if(drag?.action==='auto'&&drag.move){
+  ctx.save();ctx.strokeStyle='#8bedff';ctx.lineWidth=1.5;ctx.fillStyle='#8bedff17';
+  let box=[drag.x,drag.y,drag.endX-drag.x,drag.endY-drag.y];ctx.fillRect(...box);ctx.strokeRect(...box);ctx.restore()
+ }
+}
+function autoWindow(box){
+ let {w,h,ratio,pix}=current;
+ let x1=clamp(Math.floor((Math.min(box.x,box.endX)-tx)/unit),0,w),x2=clamp(Math.ceil((Math.max(box.x,box.endX)-tx)/unit),0,w);
+ let y1=clamp(Math.floor((Math.min(box.y,box.endY)-ty)/unit/ratio),0,h),y2=clamp(Math.ceil((Math.max(box.y,box.endY)-ty)/unit/ratio),0,h);
+ let lo=Infinity,hi=-Infinity;
+ for(let y=y1;y<y2;y++)for(let x=x1;x<x2;x++){let val=pix[y*w+x];lo=Math.min(lo,val);hi=Math.max(hi,val)}
+ if(hi>lo){windowW=hi-lo;windowC=(hi+lo)/2;chooseTool('mark');toast('Window set from the selected region.')}
+ else{render(false);toast('Draw a larger box inside the image.')}
+}
+function buttonMode(e){
+ const mask=e.buttons;
+ if((mask&3)===3)return cfg.both;
+ if((mask&6)===6)return 'browse';
+ if(mask&4)return cfg.middle;
+ if(mask&2)return cfg.right;
+ if(spaceHeld)return 'pan';
+ if(e.shiftKey)return 'level';
+ if(e.altKey)return 'zoomTool';
+ if(e.ctrlKey||e.metaKey)return 'browse';
+ return tool==='mark'?(kind==='rot'?'rotate':cfg.left):tool
+}
+function begin(e,multi=false){
+ const action=buttonMode(e);
+ drag={pointer:e.pointerId,mask:e.buttons,action,x:e.offsetX,y:e.offsetY,px:panX,py:panY,w:windowW,c:windowC,sp:spin,sl,z:zoom,move:false,multi,alt:e.altKey,plain:!spaceHeld&&!e.shiftKey&&!e.altKey&&!e.metaKey&&!e.ctrlKey};
+ updateCursor()
+}
+function chord(e){
+ if(!drag||!e.buttons||drag.mask===e.buttons||e.pointerType==='touch')return;
+ if([3,5,6,7].includes(e.buttons)){cancelTap();begin(e,true)}
+ else if(drag.multi){drag.released=true}
+}
+function gestureName(a){
+ $('gesture').textContent=({browse:'Browse',level:'Window / level',pan:'Pan',zoomTool:'Zoom',rotate:'Rotate',auto:'Window from ROI'})[a];
+ $('gesture').hidden=false
+}
+function pinchBasis(){
+ let [a,b]=[...touchPoints.values()];
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,len:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+}
+can.onpointerdown=e=>{
+ if(!vol||!current||e.button>2)return;
+ can.focus({preventScroll:true});can.setPointerCapture(e.pointerId);
+ if(e.pointerType==='touch'){
+  touchPoints.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  if(touchPoints.size>1){pinch=pinchBasis();cancelTap();drag=null;return}
+ }
+ if(drag){chord(e);return}
+ if(e.button!==0||e.shiftKey||e.altKey||spaceHeld||e.ctrlKey||e.metaKey)cancelTap();
+ begin(e)
+};
+can.onmousedown=e=>{if(e.button===1)e.preventDefault();chord(e)};
+can.onmouseup=e=>{if(drag&&drag.multi&&e.buttons)drag.released=true};
+can.oncontextmenu=can.onauxclick=e=>e.preventDefault();
+can.onpointermove=e=>{
+ if(e.pointerType==='touch'&&touchPoints.has(e.pointerId)){
+  touchPoints.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  if(pinch&&touchPoints.size>=2){
+   let next=pinchBasis();zoomBy(next.len/pinch.len,pinch.x,pinch.y);
+   setViewOffset(panX+next.x-pinch.x,panY+next.y-pinch.y);pinch=next;render(false);return
+  }
+ }
+ if(!drag||drag.pointer!==e.pointerId&&drag.pointer!==undefined)return;
+ chord(e);if(drag.released||!e.buttons&&e.pointerType==='mouse')return;
+ const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;
+ if(!drag.move&&Math.hypot(dx,dy)<4)return;
+ if(!drag.move){cancelTap();drag.move=true;gestureName(drag.action);toast('')}
+ switch(drag.action){
+  case 'level':
+   windowW=clamp(drag.w+dx*vesselWindows[id][0]*cfg.gain/180*(cfg.widthFlip?-1:1),1,8192);
+   windowC=clamp(drag.c-dy*vesselWindows[id][0]*cfg.gain/250*(cfg.levelFlip?-1:1),-4096,8192);break;
+  case 'zoomTool':
+   panX=drag.px;panY=drag.py;zoom=drag.z;zoomBy(Math.exp(-dy/155),drag.x,drag.y);return;
+  case 'pan':setViewOffset(drag.px+dx,drag.py+dy);break;
+  case 'auto':drag.endX=e.offsetX;drag.endY=e.offsetY;break;
+  case 'rotate':seek(drag.sp+dx*.68);return;
+  case 'browse':if(kind==='rot')seek(drag.sp+dx*.68);else seek(drag.sl+Math.round(dy/cfg.pitch)*(cfg.dragFlip?1:-1));return
+ }
+ render(false)
+};
+function tap(x,y){
+ if(pending&&Math.hypot(x-pending.x,y-pending.y)<7){cancelTap();toggleFocus();return}
+ cancelTap();
+ const context=[token,kind,sl,spin,zoom,tx,ty,unit,tool,editing,graded].join(',');
+ const timer=setTimeout(()=>{
+  pending=null;
+  if(!$('dlg').open&&!$('reader').open&&context===[token,kind,sl,spin,zoom,tx,ty,unit,tool,editing,graded].join(',')&&tool==='mark')usePoint(x,y)
+ },270);
+ pending={timer,x,y}
+}
+can.onpointerup=e=>{
+ if(e.pointerType==='touch'){touchPoints.delete(e.pointerId);if(pinch){if(!touchPoints.size)pinch=null;drag=null;$('gesture').hidden=true;return}}
+ if(!drag)return;
+ const a=drag;drag=null;$('gesture').hidden=true;updateCursor();
+ if(a.action==='auto'&&a.move){autoWindow(a);return}
+ if(a.action==='level'||tool==='level')render(false);
+ if(a.move||a.multi||Math.hypot(e.offsetX-a.x,e.offsetY-a.y)>=4)return;
+ if(a.mask===2){actionsPanel();return}
+ if(a.mask!==1)return;
+ if(a.alt){setViewOffset(panX+can.clientWidth/2-a.x,panY+can.clientHeight/2-a.y);render(false);return}
+ if(a.plain)tap(a.x,a.y)
+};
+can.onpointercancel=()=>{cancelGesture();render(false)};
+can.onlostpointercapture=e=>{if(drag?.pointer===e.pointerId)cancelGesture()};
+can.addEventListener('wheel',e=>{
+ e.preventDefault();cancelTap();if(!vol||pinch||safariPinch||drag)return;
+ if(e.ctrlKey||e.metaKey){zoomBy(Math.exp(-e.deltaY*(e.deltaMode?.085:.011)),e.offsetX,e.offsetY);return}
+ const now=performance.now();
+ if(now-wheelTime>160||Math.sign(wheelCarry)!==Math.sign(e.deltaY))wheelCarry=0;
+ wheelTime=now;
+ let inc=0;
+ if(e.deltaMode!==0||Math.abs(e.deltaY)>=48)inc=Math.sign(e.deltaY);
+ else{wheelCarry+=e.deltaY;inc=Math.trunc(wheelCarry/20);wheelCarry-=inc*20}
+ if(inc)step(inc*(kind==='rot'||cfg.wheelFlip?1:-1))
+},{passive:false});
+can.addEventListener('gesturestart',e=>{e.preventDefault();cancelTap();safariPinch=1},{passive:false});
+can.addEventListener('gesturechange',e=>{
+ e.preventDefault();if(pinch||!safariPinch||!e.scale)return;const r=can.getBoundingClientRect();
+ zoomBy(e.scale/safariPinch,Number.isFinite(e.clientX)?e.clientX-r.left:r.width/2,Number.isFinite(e.clientY)?e.clientY-r.top:r.height/2);safariPinch=e.scale
+},{passive:false});
+can.addEventListener('gestureend',e=>{e.preventDefault();safariPinch=0},{passive:false});
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'&&!$('dlg').open&&!$('reader').open&&!['SELECT','INPUT','BUTTON'].includes(e.target.tagName)){
+  e.preventDefault();spaceHeld=true;updateCursor()
+ }
+});
+document.addEventListener('keyup',e=>{if(e.code==='Space'){spaceHeld=false;updateCursor()}});
+if(typeof window!=='undefined')window.addEventListener('blur',cancelGesture);
+
+let order=[],round=0,results=[],mystery=false;
+const bonusInfo=['Inferolateral trunk','Right ILT infundibulum','Cavernous segment · C4','Follow the small lateral projection from the right cavernous ICA. This inferolateral trunk infundibulum is a branch origin. Compare it with the contralateral anterior choroidal aneurysm.'];
+function openBonus(){
+ if(id!==7||editing||bonusActive)return;
+ mystery=false;load(7,true)
+}
+function setCurrent(d){if(bonusActive)D[7].bonus=d;else D[id]=d}
+const clean=n=>('0'+n).slice(-2), challenge=()=>mode==='challenge';
+function hit(p,d=data()){
+ if(!p)return false;let [x,y,k]=p,r=d.roi[k];return !!r&&((x-r[0])/r[2])**2+((y-r[1])/r[3])**2<=1.000000001
+}
+function errorDistance(p){
+ if(!p)return '';
+ let d=data(),dist=Math.min(...Object.entries(d.roi).map(([k,[x,y]])=>Math.hypot((p[0]-x)*d.ps,(p[1]-y)*d.ps,(p[2]-Number(k))*d.dz)));
+ return dist.toFixed(1)+' mm to nearest target center'
+}
+function selectSite(j){
+ if(editing)return;
+ if(challenge()){
+  if(graded)return;
+  choice=j;drawModel();footer()
+ }else{mystery=false;load(j)}
+}
+function openModelSite(j){
+ if(editing)return;
+ if(mystery){toast('Use Reveal to see the finding in Blind scan.');return}
+ if(challenge()&&!graded){selectSite(j);return}
+ if(j===activeSite()&&vol){showModelSlice();return}
+ if(challenge())return;
+ // The active ILT marker in the bonus study belongs to case 08, not the independent case 03.
+ const sameBonus=bonusActive&&j===activeSite();
+ return load(sameBonus?7:j,sameBonus,true)
+}
+function action(name,fn,cls='',disabled=false){
+ let btn=document.createElement('button');btn.innerHTML=name;btn.className=cls;btn.disabled=disabled;btn.onclick=fn;$('actions').append(btn)
+}
+function footer(){
+ const cc=currentCase(),unseen=challenge()&&!graded||mystery;
+ $('kicker').textContent=bonusActive?(challenge()?'Bonus  /  +1 point':'Case 08  /  Bonus'):challenge()?'Challenge  /  '+clean(round+1)+' of '+clean(order.length):mystery?'Find the lesion':'Case '+clean(id+1)+'  /  09';
+ $('title').textContent=unseen?(bonusActive?'Find the second finding':mystery?'Where is the finding?':'Localize the finding'):cc[1];
+ $('sub').textContent=unseen?(mark?'Marked on slice '+mark[2]:'Axial MRA · Both ICAs'):cc[2];
+ $('actions').replaceChildren();
+ let l=$('lesson');l.innerHTML=cc[3];
+ $('scorebar').hidden=!challenge();$('scorebar').textContent=results.reduce((sum,r)=>sum+r.pts,0)+' / '+(order.length*2)+' pts'+(bonusResult?.pts?'  +1 bonus':'');
+ if(editing){
+  l.innerHTML='Click to place or recenter an ellipse on this slice. Adjust its width and height in millimeters. Scroll to review neighboring slices.';
+  action('Cancel',cancelEdit,'outline');action('Restore case',restoreCase,'outline');return
+ }
+ if(mystery){
+  l.innerHTML='Scroll through the MRA and click the outpouching. A correct click reveals its location on the ICA model.';
+  action('Reveal',()=>{mystery=false;showTarget=true;mark=null;jump(data().key,true);refresh()},'outline',!vol);action('Shuffle',shuffleImage,'primary');return
+ }
+ if(!challenge()){
+  if(id===7){
+   if(bonusActive)action('Main finding',()=>selectSite(7),'bonus');
+   else action('Bonus finding',openBonus,'bonus')
+  }else action('Blind scan',shuffleImage,'outline');if(id!==7)$('actions').lastChild.title='Find a lesion on a random scan to reveal its site on the model';action(icon('prev'),()=>selectSite((id+8)%9),'outline');$('actions').lastChild.title='Previous case';
+  action('Next '+icon('next'),()=>selectSite((id+1)%9),'primary');return
+ }
+ if(!graded){
+  l.innerHTML='<strong>'+(mark?'✓':'1.')+' Mark the finding</strong> on the axial MRA. <strong>'+(choice>=0?'✓':'2.')+' Select its origin</strong> on the model.'+(choice>=0?'<br>Selected · '+cases[choice][0]:'')+(mark?'':'<br>Scroll up from the skull base.');
+  if(bonusActive)l.innerHTML='<strong>Bonus</strong> · Mark a second finding on the opposite side and select its branch on the model. Both are needed for the extra point.'+(choice>=0?'<br>Selected · '+cases[choice][0]:'');
+  if(mark)action('My mark',()=>jump(mark[2],true),'outline');
+  if(!mark||choice<0)action('Skip',()=>grade(true),'');action('Check',()=>grade(false),'primary',!mark||choice<0);
+ }else{
+  const r=bonusActive?bonusResult:results.at(-1);
+  l.innerHTML=(r.skip?'<b class="miss">Skipped</b>':'<b class="'+(r.lesion?'ok':'miss')+'">'+(r.lesion?'✓ Target hit':'Target missed')+'</b> · <b class="'+(r.site?'ok':'miss')+'">'+(r.site?'✓ Origin correct':'Chose '+cases[choice][0])+'</b>')+(mark&&!r.skip?' · '+errorDistance(mark):'')+'<br>'+cc[3];
+  if(mark)action('My mark',()=>jump(mark[2],true),'outline');
+  if(id===7&&!bonusActive&&!bonusResult)action('Bonus +1',openBonus,'bonus');
+  if(bonusActive)$('kicker').textContent=bonusResult.pts?'Bonus  /  +1 earned':'Bonus  /  No change to score';
+  action(round===order.length-1?'Results':'Next '+icon('next'),advance,'primary');
+ }
+}
+function refresh(){
+ $('quiz').setAttribute('aria-pressed',challenge());$('explore').setAttribute('aria-pressed',!challenge());
+ $('edit').hidden=challenge()||editing||mystery;$('quiz').disabled=$('explore').disabled=editing;$('editbar').hidden=!editing;
+ updateTools();drawModel();footer();render()
+}
+function shuffleImage(){
+ if(editing||challenge())return;
+ let j=(id+1+Math.floor(Math.random()*8))%9;
+ mystery=true;load(j)
+}
+function grade(skip){
+ if(graded||!vol||(!skip&&(!mark||choice<0)))return;
+ let lesion=!skip&&hit(mark),site=!skip&&choice===activeSite();
+ if(skip){choice=-1;mark=null}
+ if(bonusActive)bonusResult={lesion,site,skip,pts:Number(lesion&&site)};
+ else results.push({id,lesion,site,pts:Number(lesion)+Number(site),skip});graded=true;showTarget=true;
+ if(document.body.classList.contains('focus'))toggleFocus();
+ clearSegment();yaw=0;labels=true;toast('');jump(data().key,true);refresh()
+}
+function advance(){if(round+1===order.length){summary();return}round++;nextQuestion()}
+function nextQuestion(){
+ let j=order[round];load(j);
+ if(innerWidth<935)window.scrollTo({top:0,behavior:'smooth'})
+}
+function start(ids=[0,1,2,3,4,5,6,7,8]){
+ order=ids.slice();for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[j],order[i]]=[order[i],order[j]]}
+ if(order[0]===id&&order.length>1)order.push(order.shift());
+ mode='challenge';bonusResult=null;mystery=false;round=0;results=[];yaw=0;labels=true;if(document.body.classList.contains('focus'))toggleFocus();nextQuestion()
+}
+function leave(j=id){mode='explore';mystery=false;load(j)}
+function dialog(title,body,buttons=[]){
+ let d=$('dlg');d.innerHTML='<div class="row"><h3>'+title+'</h3><button title="Close" aria-label="Close">✕</button></div>'+body+'<div id="buttons"></div>';
+ d.querySelector('button').onclick=()=>d.close();
+ for(let [label,fn,cls] of buttons){let b=document.createElement('button');b.textContent=label;b.className=cls||'outline';b.style.marginRight='7px';b.onclick=()=>{d.close();fn()};$('buttons').append(b)}
+ if(!d.open)d.showModal()
+}
+function summary(){
+ let pts=results.reduce((s,r)=>s+r.pts,0),missed=results.filter(r=>r.pts<2).map(r=>r.id);
+ let html='<h4>'+pts+' / '+(order.length*2)+' points'+(bonusResult?.pts?' + 1 bonus':'')+'</h4><p>'+results.filter(r=>r.lesion).length+' target hits · '+results.filter(r=>r.site).length+' correct origins · '+results.length+' cases</p><hr>';
+ results.forEach(r=>{html+='<div class="row" style="margin:8px 0"><span>'+cases[r.id][1]+'</span><small>'+(r.skip?'Skipped':(r.lesion?'Hit':'Miss')+' / '+(r.site?'Correct':'Incorrect'))+'</small></div>'});
+ if(bonusResult)html+='<hr><p>Bonus · Right ILT infundibulum · '+(bonusResult.pts?'+1 point':bonusResult.skip?'Skipped':'No extra point')+'</p>';
+ let opts=[];if(missed.length)opts.push(['Retry missed',()=>start(missed),'primary']);opts.push(['New round',()=>start()],['Explore',()=>leave()]);
+ dialog('Round complete',html,opts)
+}
+$('explore').onclick=()=>{
+ if(challenge()&&(!graded||round!==order.length-1))dialog('End this round?','<p>Leaving the challenge clears this round’s scores.</p>',[['Continue',()=>{}],['End round',()=>leave(),'primary']]);else leave()
+};
+$('quiz').onclick=()=>{if(!challenge())start();else if(graded&&round===order.length-1)summary();else dialog('Restart challenge?','<p>Your current score will be cleared.</p>',[['Continue',()=>{}],['Restart',()=>start(),'primary']])};
+$('guide').onclick=()=>dialog('Viewer guide',
+ '<h4>Explore both ways</h4><p>In Explore, click a dot, a visible bulge or a numbered label on the model to open the corresponding key MRA slice. The model keeps your current zoom and pan, even across cases. Use Inspect to magnify and center the finding. The annotation stays hidden unless you reveal it. Cases opened from Contents or with the navigation arrows start at the most inferior slice. Scroll up to follow the ICA. Key slice and Inspect keep the current annotation setting. Choose Target to reveal the gold ring. Drag the schematic to rotate it. Use Blind scan to hide the answer until you find the lesion. The schematic represents typical anatomy across nine different studies.</p>'+
+ '<h4>Model colors</h4><p>Point at a vessel to see its name in the key below the model. Select a color label to highlight that segment while you rotate. Select it again to clear. The Labels button hides or restores the key and branch names.</p><div class="colorKey">'+modelKey.map(([k,title])=>'<span><i style="background:'+media[k]+'"></i>'+title+'</span>').join('')+'</div>'+
+ '<h4>Image detail</h4><p>Detail interpolates the original intensities before windowing. Click Detail to switch to Pixels and see individual samples. Select 1:1 to map each axial image pixel to one display pixel, then select it again to fit. Right-click the image to switch between the vessel window and the original PACSbin window. The same source data is used throughout.</p>'+
+ '<h4>Mouse and trackpad</h4><p>In Navigate, click to mark or left-drag to browse. Right-drag pans, middle-drag zooms, and left + right drag adjusts window and level. On a trackpad, use Shift-drag for window and level, Space-drag to pan, and Option-drag (Mac) or Alt-drag (Windows) to zoom. Use Controls to customize your setup.</p>'+
+ '<h4>Image tools</h4><p>Double-click to expand or restore. Right-click or choose the W/L readout for exact values, reset and regional windowing. In the ROI tool, draw a box to set the window from the minimum and maximum intensities inside it. The histogram shows the displayed plane.</p>'+
+ '<h4>Keys</h4><p>Use M for navigation, W for windowing, P to pan, V to zoom, A for ROI windowing, period to invert grayscale, R to reset and F to expand. In Explore, use K for the key slice, Z to magnify and T to show or hide the target. Up browses toward the head and Down toward the feet.</p>'+
+ '<h4>MIP and 3D</h4><p>MIP projects a sliding slab. The 3D view projects about 65 mm around the current level. Drag to rotate it. Click either projection to inspect the source slice with the strongest signal along that ray. Confirm the finding on axial images.</p>'+
+ '<h4>Challenge</h4><p>One point for a click inside a scored ellipse on a marked slice and one for the correct site. Your blue crosshair turns green or red after grading. Distances are to the nearest ellipse center in three dimensions. One study has a second finding. After grading the primary target, choose Bonus +1 to identify it. The optional point is tracked separately. Scores stay in this practice session. Scoring regions are approximate. Use for self-study only.</p>'+
+ '<h4>Faculty review</h4><p>Choose Edit targets in Explore to review the ellipses. Gold outlines show the exact scoring boundaries in the editor. Save a new HTML copy after editing to preserve your changes. The primary scoring regions were estimated from annotated bookmarks and neighboring images. The bonus region was placed separately on the source images. They require faculty review.</p>'+
+ '<hr><p>Teaching use only. The atlas loads each study as you open it. Central crops from all 1,493 axial images in the PACSbin collection “9 ICA Aneurysms (answers)”. The illustration and dural rings are schematic. They do not determine a patient’s intradural status.</p><p style="margin-top:10px"><a target="_blank" rel="noopener noreferrer" href="https://neuroangio.org/anatomy-and-variants/internal-carotid-artery-and-its-aneurysms/">Read more on ICA anatomy at Neuroangio ↗</a></p>');
+let before=null,historyEd=[],changed=false;
+function record(){historyEd.push(structuredClone(data()));if(historyEd.length>120)historyEd.shift()}
+function editUI(){
+ let d=data(),r=d.roi[sl];
+ $('edmsg').textContent=(r?(2*r[2]*d.ps).toFixed(1)+' × '+(2*r[3]*d.ps).toFixed(1)+' mm':'Click to add')+' · '+Object.keys(d.roi).length+' slices · Key '+d.key;
+ $('remove').disabled=!r||sl===d.key;$('makeKey').disabled=!r||sl===d.key;$('undo').disabled=!historyEd.length;
+ ['rx','ry'].forEach((k,i)=>{$(k).disabled=!r;if(r)$(k).value=(2*r[2+i]*d.ps).toFixed(3)})
+}
+function placeROI([x,y]){
+ record();let r=data().roi[sl]||data().roi[data().key];
+ data().roi[sl]=[+x.toFixed(2),+y.toFixed(2),r[2],r[3]];render(false)
+}
+$('edit').onclick=()=>{
+ if(!vol)return;editing=true;historyEd=[];before=structuredClone(data());mark=null;showTarget=true;jump(data().key,true);
+ let [x,y]=data().roi[sl];zoom=2.7;render(false);panX=(data().w/2-x)*unit;panY=(data().h/2-y)*unit;refresh()
+};
+['rx','ry'].forEach((k,i)=>{
+ $(k).onpointerdown=record;$(k).onkeydown=record;
+ $(k).oninput=e=>{data().roi[sl][2+i]=+(+e.target.value/(2*data().ps)).toFixed(3);render(false)}
+});
+$('makeKey').onclick=()=>{if(data().roi[sl]){record();data().key=sl;render(false)}};
+$('remove').onclick=()=>{if(sl!==data().key){record();delete data().roi[sl];render(false)}};
+$('undo').onclick=()=>{if(historyEd.length){setCurrent(historyEd.pop());render(false)}};
+function restoreCase(){record();if(bonusActive)setCurrent(structuredClone(base[7].bonus));else{let b=D[id].bonus;D[id]=structuredClone(base[id]);if(b)D[id].bonus=b}jump(data().key,true)}
+function cancelEdit(){setCurrent(before);editing=false;jump(data().key,true);refresh()}
+let exporting=false;
+async function exportCopy(){
+ if(exporting)return;
+ exporting=true;
+ const targets=JSON.stringify(D);
+ try{
+  let parts=['<!doctype html>\n<html lang="en">',document.head.outerHTML,'<body>',cleanApp,'<dialog id="dlg"></dialog>'];
+  for(let j=0;j<D.length;j++){
+   toast('Preparing offline copy · '+(j+1)+' / '+D.length,45000);
+   const bytes=await studyBytes(j);
+   parts.push('<script type="application/octet-stream" id="v'+j+'">');
+   for(let k=0;k<bytes.length;k+=24576)parts.push(btoa(String.fromCharCode(...bytes.subarray(k,k+24576))));
+   parts.push('<\/script>\n')
+  }
+  for(let script of document.scripts){
+   if(/^v[0-9]+$/.test(script.id))continue;
+   parts.push(script.id==='data'?'<script id="data" type="application/json">'+targets+'<\/script>':script.outerHTML,'\n')
+  }
+  parts.push('</body></html>');
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'text/html'}));
+  a.download='ICA_Aneurysm_Atlas_Reviewed.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('Offline copy prepared.')
+ }catch(err){toast('Could not download every study. Check your connection and retry.',6000)}
+ finally{exporting=false}
+}
+$('save').onclick=()=>{
+ editing=false;changed=true;jump(data().key,true);refresh();
+ dialog('Targets updated','<p>Changes are in this session. Download a new standalone copy to keep all edits, including updates to previous cases. Your original file stays unchanged.</p>',[['Back to atlas',()=>{}],['Download HTML',exportCopy,'primary']])
+};
+$('pins').replaceChildren();$('dlg').replaceChildren();$('dlg').removeAttribute('open');document.body.classList.remove('focus');
+buildPins();
+new ResizeObserver(()=>{drawModel();render(false)}).observe($('screen'));
+load(0);
+
+// All drawings are original teaching schematics. Coordinates are arbitrary, not measurements.
+function diagram(type,mini=false){
+ const prefix='study-'+(mini?'mini-':'')+type+'-';
+ const name={saccular:'A rounded sac attached to the artery through a neck',fusiform:'The artery widens along its circumference and tapers at both ends',blister:'A low, broad bulge along a nonbranching arterial wall',dissection:'A crescent of blood in the wall compresses the lumen',pseudo:'A cavity outside the artery communicates through a gap in the wall',infectious:'An example showing focal enlargement on a distal branch',infund:'A funnel-shaped origin tapers into an apical branch',sacbranch:'A discrete sac beside a branch arising near its neck'}[type];
+ function id(k){return 'url(#'+prefix+k+')'}
+ function grad(k,y1,y2,stops){
+  return '<linearGradient id="'+prefix+k+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+y1+'" y2="'+y2+'">'+stops.map(([p,c])=>'<stop offset="'+p+'%" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+ }
+ const cool=[[0,'#7e9dce'],[19,'#b5d1f1'],[42,'#7a9dd4'],[78,'#476796'],[100,'#2d466e']];
+ const warm=[[0,'#e99265'],[23,'#ffcc91'],[48,'#ffa562'],[83,'#ca6247'],[100,'#9d4140']];
+ const defs=grad('normal',110,147,cool)+grad('sac',32,111,[[0,'#ee8750'],[18,'#ffca85'],[53,'#f69a58'],[79,'#d96e48'],[100,'#7e9dce']])+grad('fus',47,151,warm)+grad('cap',84,111,[[0,'#ffcb88'],[47,'#ef9457'],[100,'#7e9dce']])+grad('cone',63,111,[[0,'#77ead1'],[46,'#50c7c2'],[100,'#7e9dce']])+grad('blood',42,118,[[0,'#994160'],[46,'#d86579'],[100,'#713655']]);
+ function shape(d,fill,stroke='#afcaf0',width=1.25,more=''){
+  return '<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" '+more+'/>'
+ }
+ const line=(d,col,w,more='')=>shape(d,'none',col,w,more);
+ function label(text,x,y,px,py,anchor='start',isBranch=false){
+  if(mini)return '';
+  const dx=anchor==='end'?7:-7;
+  return '<g class="hints'+(isBranch?' branchNote':'')+'">'+line('M'+(x+dx)+' '+(y-4)+' L'+px+' '+py,'#becde2',1.15)+'<circle cx="'+px+'" cy="'+py+'" r="3.2" fill="#fff4cd" stroke="#37343f" stroke-width="1.1"/><text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#f1f5ff" font-family="Arial, sans-serif" font-weight="500" font-size="14.5">'+text+'</text></g>'
+ }
+ function artery(top,fill,detail='',low='H18'){
+  const outline='M18 110 '+top+' V147 '+low+' Z';
+  return shape(outline,id('normal'))+'<path d="'+outline+'" fill="'+id(fill)+'" clip-path="url(#'+prefix+'upper)"/>'+line('M18 110 '+top,'#d5e3f5',1.1)+line('M24 120H335','#e2f0ff',2.2,'opacity=".27"')+detail
+ }
+ function stems(d){
+  return '<g class="branch">'+line(d,'#1b695f',10)+line(d,'#60d7c1',7.6)+line(d,'#b0f5dc',2,'opacity=".78"')+'</g>'
+ }
+ const neck='H153 C159 103 158 99 148 88 C125 62 143 32 175 32 C209 32 223 65 201 88 C190 100 190 105 196 110 H342';
+ const domeGlint=line('M147 65 Q149 44 174 43','#ffebcd',3.5,'opacity=".76"');
+ const neckMark=line('M153 109H196','#fff0d7',1.7,'stroke-dasharray="4 4"');
+ let art='',labels='';
+ switch(type){
+  case 'saccular':
+   art=artery(neck,'sac',domeGlint+neckMark);
+   labels=label('Dome',80,40,147,48,'end')+label('Neck',260,89,188,109);break;
+  case 'fusiform':{
+   let d='M18 82H64 C107 82 117 47 180 47 S253 82 296 82 H342 V118 H296 C253 118 242 151 180 151 S107 118 64 118 H18 Z';
+   art='<defs><linearGradient id="'+prefix+'across" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0%" stop-color="#7b9dd0"/><stop offset="18%" stop-color="#7b9dd0"/><stop offset="36%" stop-color="#fa9957"/><stop offset="66%" stop-color="#fa9957"/><stop offset="83%" stop-color="#7b9dd0"/><stop offset="100%" stop-color="#7b9dd0"/></linearGradient>'+grad('shade',47,151,[[0,'#b77649'],[21,'#fff5d9'],[56,'#ffba74'],[100,'#462232']])+'</defs>'+shape(d,id('across'))+shape(d,id('shade'),'none',0,'opacity=".38"')+line('M22 92H63 C104 92 128 59 180 59S256 93 296 93H338','#fff2d7',3,'opacity=".58"')+line('M67 82 H295 M67 118 H295','#e8effe',1.2,'stroke-dasharray="5 6" opacity=".78"');
+   labels=label('Widened segment',155,27,181,48,'end')+label('Taper',300,48,270,77);break;
+  }
+  case 'blister':
+   art=artery('H129 C150 110 154 86 182 86 C210 86 218 110 242 110 H342','cap',line('M129 110 H242','#fff1d9',1.6,'stroke-dasharray="4 4"')+line('M165 98 Q181 87 199 98','#ffe3b3',2.7));
+   labels=label('Shallow dome',130,45,181,87,'end')+label('Broad base',267,78,225,110);break;
+  case 'dissection':{
+   const d='M18 110 H63 C106 110 141 45 211 45 C267 45 269 110 307 110 H342 V147 H18 Z';
+   art=shape(d,id('normal'))+shape('M63 110 C106 110 141 45 211 45 C267 45 269 110 307 110 C271 110 254 70 220 70 C180 70 162 130 124 130 C100 130 89 110 63 110 Z',id('blood'),'#ff9aa2',1.6)+line('M63 110 C89 110 100 130 124 130 C162 130 180 70 220 70 C254 70 271 110 307 110','#ffdbbd',2.1)+line('M23 118H61 C90 118 100 138 124 138 C165 138 186 80 220 80 C254 80 270 119 307 119H335','#dcefff',2.5,'opacity=".55"');
+   labels=label('Mural hematoma',142,32,161,77,'end')+label('Narrow lumen',177,171,122,138)+label('Dilation',287,40,231,93);break;
+  }
+  case 'pseudo':
+   art=shape('M112 81 C91 52 140 26 165 31 Q213 7 236 48 C265 92 216 107 205 111 H141 Q129 99 112 81 Z','#6c3e4b','#db8792',1.6,'stroke-dasharray="5 4"')+
+   shape('M18 110H157 C164 95 126 94 124 66 C122 51 144 40 164 45 C187 32 220 35 226 61 C237 90 193 92 193 110 H342 V147 H18 Z',id('normal'),'none')+
+   shape('M157 110 C164 95 126 94 124 66 C122 51 144 40 164 45 C187 32 220 35 226 61 C237 90 193 92 193 110 Z',id('sac'),'none')+
+   line('M18 110H157 M193 110H342 M18 147H342','#b7d7ff',3.4)+line('M157 106V114 M193 106V114','#fff1cd',3.2);
+   labels=label('Cavity',71,56,136,70,'end')+label('Wall defect',264,88,193,110);break;
+  case 'infectious':
+   art=line('M18 120Q68 120 110 100 M109 100 Q171 63 218 72 T342 50 M111 101 Q148 110 195 137 T332 131 M188 70 Q228 40 236 26 M270 68 Q296 88 332 90 M233 147 Q276 112 306 112','#7da2d4',9)+line('M18 120Q68 120 110 100','#7999cb',20)+line('M109 100 Q171 63 218 72 M111 101 Q148 110 195 137','#88abdb',14)+line('M18 116Q65 116 107 96Q157 65 211 69','#c2dffa',2.5,'opacity=".56"')+
+   shape('M220 67 C240 63 227 49 245 45 C261 36 272 56 271 63 Q301 75 278 84 C246 103 246 79 220 77 Z',id('fus'),'#ffc388',1.2);
+   labels=label('Distal branch',155,28,241,54,'end');break;
+  case 'infund':
+   art=artery('H117 C145 110 167 85 175 65 Q180 60 185 65 C191 83 211 110 243 110 H342','cone',line('M139 107 Q161 96 175 73','#cefff1',2.8,'opacity=".6"'))+stems('M180 66 C194 20 256 54 310 21');
+   labels=label('Apex',101,50,180,65,'end',true)+label('Broad base',94,84,129,110,'end')+label('Branch',295,74,265,36,'start',true);break;
+  case 'sacbranch':
+   art=stems('M193 108 C228 111 226 44 309 26')+artery(neck,'sac',domeGlint+neckMark);
+   labels=label('Sac',91,47,147,53,'end')+label('Neck',80,92,159,109,'end')+label('Branch at neck',246,90,202,107,'start',true);break;
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" class="plate" viewBox="0 0 360 182" role="img" aria-label="'+name+'"><defs>'+defs+'<clipPath id="'+prefix+'upper"><rect width="360" height="110.4"/></clipPath></defs>'+art+(mini?'':labels)+'</svg>'
+}
+
+// Built-in teaching pages. All study graphics use local SVG paths.
+const book=$('reader'),chapter=$('chapter');
+const studyRefs={
+ neuro:['Neuroangio · Infundibulum with angiographic examples','https://neuroangio.org/patient-information/infundibulum/'],
+ mra:['British Journal of Radiology · Incidental vascular findings on brain MRA, figure 7','https://pmc.ncbi.nlm.nih.gov/articles/PMC9975521/'],
+ shape:['Journal of NeuroInterventional Surgery · Consensus terminology for aneurysm shape','https://pmc.ncbi.nlm.nih.gov/articles/PMC12171491/'],
+ blister:['Review of supraclinoid ICA blood blister-like aneurysms','https://pmc.ncbi.nlm.nih.gov/articles/PMC5436482/'],
+ wall:['ASNR consensus · Intracranial vessel wall MRI and dissection','https://www.asnr.org/wp-content/uploads/2017/11/2016-AJNR-ASNR-guideline-VWI.pdf#page=5'],
+ pseudo:['Frontiers in Neurology · Intracranial pseudoaneurysms','https://pmc.ncbi.nlm.nih.gov/articles/PMC7358534/'],
+ infection:['American Heart Association · Intracranial infectious aneurysms, table 3','https://www.ahajournals.org/doi/10.1161/CIR.0000000000000457']
+};
+function readingLink(k,caption){
+ const [name,url]=studyRefs[k];
+ return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+(caption||name)+' ↗</a>'
+}
+function readingList(keys){
+ return '<details class="refs"><summary>Sources and further reading</summary>'+keys.map(k=>readingLink(k)).join('')+'</details>'
+}
+function studyFigure(k,title,body){
+ return '<figure class="tile"><div class="diagram">'+diagram(k)+'</div><figcaption><h3>'+title+'</h3><p>'+body+'</p></figcaption></figure>'
+}
+function chapterLink(k,n,title,summary,art){
+ return '<button class="chapterLink" data-page="'+k+'"><span class="thumb">'+diagram(art,true)+'</span><span><span class="indexNum">Chapter '+n+'</span><b>'+title+' ›</b><small>'+summary+'</small></span></button>'
+}
+function canJump(){return !editing&&!challenge()&&!mystery}
+function backToStudy(){return '<button data-close="1" class="outline">'+(editing?'Return to editor':challenge()?'Return to challenge':mystery?'Return to blind scan':'Return to viewer')+'</button>'}
+function readIndex(){
+ const links=cases.map((c,j)=>'<button class="caseLink" data-study="'+j+'" style="--tint:'+siteColors[j]+'"><span class="number">'+clean(j+1)+'</span><span>'+c[1]+'</span><span class="to" aria-hidden="true">›</span></button>').join('');
+ const index=canJump()?`<div class="lineTitle"><h3>MRA cases</h3><small>Each case opens on the most inferior slice with its target hidden.</small></div>
+ <div class="grid3 caseList">${links}</div>
+ <button class="caseLink bonusLink" data-study="bonus" style="--tint:${siteColors[2]}"><span class="number">+1</span><span>Case 08 bonus · Right inferolateral trunk infundibulum</span><span class="to" aria-hidden="true">›</span></button>`:
+ '<p class="insight">'+(editing?'Finish editing targets to switch cases.':'The case list stays hidden during this exercise. You can read both chapters without changing your place.')+'</p>';
+ return `<div class="mvLine"><div class="wordmark">Matt<span>Voxel</span></div><div class="strap">Interactive Neuroradiology Education</div></div><div class="chapterHead"><h2 id="chapterTitle">Table of contents</h2>${backToStudy()}</div>
+ <div class="grid2 tocChapters">
+ ${chapterLink('types','01','Types of aneurysms','Compare six illustrated patterns of shape and wall injury.','saccular')}
+ ${chapterLink('compare','02','Infundibulum vs aneurysm','See how a tiny branch can change the interpretation.','infund')}</div>
+ ${index}
+ <div class="nextLine"><div class="actionsRow"><button class="outline" data-action="guide">Viewer guide</button><button class="outline" data-action="controls">Mouse and trackpad</button></div>
+ ${canJump()?'<div class="actionsRow"><button class="outline" data-action="blind">Blind scan</button><button class="primary" data-action="quiz">Start challenge</button></div>':''}</div>`
+}
+function readTypes(){
+ return `<div class="chapterHead"><h2 id="chapterTitle">Types of aneurysms</h2>
+ <button class="outline" id="hintSwitch" data-action="hints">Hide diagram labels</button></div>
+ <p class="lede">Start with the contour. Then consider the arterial wall and clinical history. A single lesion can fit more than one description.</p>
+ <div class="lineTitle"><h3>What shape does the lumen form?</h3><small>Schematics · Not to scale</small></div>
+ <div class="grid3">
+ ${studyFigure('saccular','Saccular','A discrete sac joins the parent artery through a neck. Identify the neck and dome, then look for a branch arising nearby.')}
+ ${studyFigure('fusiform','Fusiform','The vessel widens around its circumference and tapers back toward normal caliber. There is no separate sac or focal neck.')}
+ ${studyFigure('blister','Blister-like','A shallow bulge has a wide attachment. The classic site is a nonbranching surface of the supraclinoid ICA. A broad base alone is nonspecific.')}
+ </div>
+ <div class="lineTitle"><h3>What process could explain it?</h3><small>Wall findings and clinical context</small></div>
+ <div class="grid3">
+ ${studyFigure('dissection','Dissecting aneurysm','Focal dilation next to a stenosis can suggest dissection. Look for an intimal flap or intramural hematoma on vessel wall MRI.')}
+ ${studyFigure('pseudo','Pseudoaneurysm','A defect through the vessel wall connects the lumen to a cavity contained by surrounding tissue. Ask about trauma or a recent procedure.')}
+ ${studyFigure('infectious','Infectious (mycotic)','Infection weakens the arterial wall. In endocarditis, look for distal lesions, sometimes multiple. They may be saccular or fusiform.')}
+ </div>
+ <p class="insight"><strong>Reading tip</strong> · A fusiform contour can accompany dissection. Describe what the angiogram shows before assigning a cause. The cutaways illustrate wall changes that may be invisible on routine time-of-flight MRA.</p>
+ ${readingList(['shape','blister','wall','pseudo','infection'])}
+ <div class="nextLine">${backToStudy()}<button data-page="compare" class="primary">Infundibulum vs aneurysm ›</button></div>`
+}
+function readCompare(){
+ return `<div class="chapterHead"><h2 id="chapterTitle">Infundibulum vs aneurysm</h2></div>
+ <p class="lede">Follow the small branch back to the ICA. Does it continue from the tip of a funnel, or does it run beside a distinct sac?</p>
+ <div class="chapterHead subrow"><div class="tSwitch" role="group" aria-label="Simulated branch visibility"><button id="branchOn" data-action="visible" aria-pressed="true">Branch visible</button><button id="branchOff" data-action="unresolved" aria-pressed="false">Branch unresolved</button></div><small>Schematic comparison · Small branch in green</small></div>
+ <div class="grid2">
+ ${studyFigure('infund','Typical infundibulum','A broad origin tapers smoothly into a branch at the apex. The posterior communicating and anterior choroidal origins are common sites.')}
+ ${studyFigure('sacbranch','Saccular aneurysm','A rounded sac has a neck and a dome. Here the branch arises at the neck. A branch may also arise from the side of a sac.')}
+ </div>
+ <div class="insight" aria-live="polite"><p class="seen"><strong>Follow the entire contour.</strong> A fine branch leaving a smooth apex favors an infundibulum. Consider the shape and location together, especially if the outpouching is irregular.</p>
+ <p class="unseen"><strong>The anatomy is unchanged.</strong> Only the drawn branch has been hidden. A tiny branch can fall below MRA resolution. Its absence on a projection cannot establish an aneurysm.</p></div>
+ <div class="lineTitle"><h3>How to check the MRA</h3></div>
+ <p>Scroll through neighboring axial source images. Place a thin MIP over the branch origin and vary the viewing angle to separate overlapping vessels. Many infundibula are under 3 mm, but size alone cannot settle the distinction. If the branch remains unclear, describe the uncertainty.</p>
+ <a class="readMore" href="${studyRefs.neuro[1]}" target="_blank" rel="noopener noreferrer">See Neuroangio’s infundibulum examples ↗</a>
+ <div class="quizBox"><div class="indexNum">Quick check · Unscored</div>
+ <h3>A 2 mm bulge is visible at the PCom origin on one MIP. No branch is visible. What can you conclude?</h3>
+ <div class="actionsRow">${['Definitely an aneurysm','Definitely an infundibulum','Indeterminate on this view'].map((q,i)=>'<button class="outline" id="check'+i+'" data-answer="'+i+'" aria-pressed="false">'+q+'</button>').join('')}</div>
+ <p id="answerNote" role="status"></p></div>
+ ${canJump()?`<div class="lineTitle"><h3>Try it on the source images</h3><small>Targets stay hidden on opening.</small></div>
+ <div class="actionsRow"><button data-study="2" class="outline">03 · Left inferolateral trunk</button><button data-study="7" class="outline">08 · Left anterior choroidal</button><button data-study="bonus" class="outline">08 bonus · Right ILT infundibulum</button></div><p class="lede">In case 03, decide how confidently you can trace the branch. In case 08, compare the two sides of the same study.</p>`:''}
+ ${readingList(['neuro','mra','shape'])}
+ <div class="nextLine"><button data-page="types" class="outline">‹ Aneurysm types</button>${backToStudy()}</div>`
+}
+function openChapter(key){
+ if(!['index','types','compare'].includes(key))return;
+ cancelGesture();
+ chapter.classList.remove('noHints');chapter.classList.remove('noBranch');
+ chapter.innerHTML=key==='index'?readIndex():key==='types'?readTypes():readCompare();
+ for(let [k,buttonId] of [['index','bookIndex'],['types','bookTypes'],['compare','bookCompare']]){
+  if(k===key)$(buttonId).setAttribute('aria-current','page');else $(buttonId).removeAttribute('aria-current')
+ }
+ if(!book.open)book.showModal();
+ chapter.scrollTop=0;chapter.focus({preventScroll:true})
+}
+function openStudy(value){
+ if(!canJump())return;
+ const bonus=value==='bonus',j=bonus?7:Number(value);
+ if(!Number.isInteger(j)||j<0||j>=D.length)return;
+ book.close();if(document.body.classList.contains('focus'))toggleFocus();
+ load(j,bonus);
+ if(innerWidth<935)$('right').scrollIntoView({block:'start'})
+}
+function bookAction(data){
+ const {page,action,study,answer}=data;
+ if(data.close){book.close();return}
+ if(page){openChapter(page);return}
+ if(study!==undefined){openStudy(study);return}
+ if(action==='hints'){
+  const hidden=chapter.classList.toggle('noHints');
+  $('hintSwitch').textContent=hidden?'Show diagram labels':'Hide diagram labels';return
+ }
+ if(action==='visible'||action==='unresolved'){
+  const off=action==='unresolved';
+  chapter.classList.toggle('noBranch',off);
+  $('branchOn').setAttribute('aria-pressed',!off);$('branchOff').setAttribute('aria-pressed',off);return
+ }
+ if(answer!==undefined){
+  const i=Number(answer);
+  for(let j=0;j<3;j++)$('check'+j).setAttribute('aria-pressed',j===i);
+  $('answerNote').className=i===2?'good':'retry';
+  $('answerNote').textContent=['The branch could be too small to see. Check the source images before deciding.','A small size is common in infundibula, but it cannot prove the diagnosis.','Correct. Review the source slices and other angles for the branch and the shape of its origin.'][i];return
+ }
+ if(action==='controls'||action==='guide'){book.close();$(action).click();return}
+ if(canJump()&&(action==='blind'||action==='quiz')){book.close();if(action==='blind')shuffleImage();else start()}
+}
+$('contents').onclick=()=>openChapter('index');
+book.onclick=e=>{const b=e.target.closest('button');if(b&&book.contains(b))bookAction(b.dataset)};
+
+
+</script></body></html>
