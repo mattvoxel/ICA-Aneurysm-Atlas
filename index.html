@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <title>ICA Aneurysm Atlas | MattVoxel</title>
 <meta name="application-name" content="MattVoxel">
@@ -208,6 +208,252 @@ header .group button{min-width:0;padding-inline:11px}
  #app header #scorebar{max-width:54px}
  #app header .brand h1{font-size:14px}
 }
+/* Single-panel touch viewer. Desktop uses the original two-panel layout. */
+.mobileOnly{display:none}
+.seekline,.quick{display:contents}
+body.handset{
+ --safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
+ --pad:8px;--touch:44px;--accent:#c7b5ff;
+ margin:0;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+.handset button,.handset select,.handset summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.handset button:active{background:#443665;color:white}
+.handset button.primary:active{background:#dccfff;color:#180e2a}
+.handset button:focus-visible{outline-offset:-3px}
+.handset .mobileOnly{display:flex}
+.handset #app{
+ height:100vh;height:100dvh;min-height:0;max-width:100%;padding:var(--safeT) max(var(--pad),env(safe-area-inset-right)) var(--safeB) max(var(--pad),env(safe-area-inset-left));margin:0;
+ display:grid;gap:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;
+ grid-template-areas:"mast" "case" "edit" "view" "nav"
+}
+.handset #app header{grid-area:mast;flex-wrap:nowrap;min-height:52px;padding:3px 0;gap:4px;order:initial}
+.handset #app header .brand{column-gap:7px;min-width:0;flex:1;justify-content:start;white-space:nowrap}
+.handset header .imprint .strap,.handset #app header .group,.handset header .row:last-child>button:not(.mobileOnly){display:none}
+.handset #app header .brand h1{font-size:15px;letter-spacing:-.38px}
+.handset .imprint .wordmark{font-size:15px}
+.handset .voxelMark{width:35px;height:35px}
+.handset #app header button{min-width:42px;height:42px;padding:0 8px;gap:6px;font-size:13px}
+.handset #app header #moreMenu{padding:0;border:1px solid #303547;border-radius:12px;background:#151927}
+.handset #moreMenu svg{width:21px;height:21px;stroke-width:3;stroke-linecap:round}
+.handset #app header #scorebar{font:600 11px/1.3 var(--mono);max-width:82px;text-align:right}
+.handset #app header:has(#scorebar:not([hidden])) #phoneContents span{display:none}
+.handset #app footer{
+ grid-area:case;display:flex;align-items:center;padding:8px 5px 10px 4px;min-height:64px;gap:5px;
+ background:transparent;border:0;border-radius:0;border-top:1px solid #242838;flex-wrap:nowrap;order:initial;
+}
+.handset #caseInfo{min-width:0;max-width:none;flex:1}
+.handset #caseInfo h3{font-size:clamp(16px,4.55vw,19px);line-height:1.15;letter-spacing:-.4px;margin:4px 0 0;text-wrap:balance}
+.handset #caseInfo #kicker{font-size:10px;line-height:1.35;letter-spacing:1.2px;color:var(--accent)}
+.handset #sub,.handset #lesson{display:none}
+.handset #app #actions{display:flex;flex-wrap:nowrap;max-width:none;gap:5px}
+.handset #app #actions button{height:var(--touch);min-width:42px;padding:0 10px;font-size:13px;gap:3px;border-radius:12px}
+.handset #app #actions button.caseStep{width:var(--touch);padding:0}
+.handset .caseStep svg{width:21px;height:21px}
+.handset #app #actions .movedToNotes{display:none}
+.handset #app main{grid-area:view;min-height:0;min-width:0;display:block;position:relative}
+.handset #app main section{width:100%;height:100%;min-height:0;border-radius:16px;order:initial;overflow:hidden}
+.handset:not(.anatomy) #left,.handset.anatomy #right{display:none}
+.handset #app #right .bar,.handset #app #left .bar{height:calc(var(--touch) + 6px);gap:3px;min-height:0;padding:2px 5px;justify-content:space-between}
+.handset #app #right .bar .tools,.handset #right .bar .grow,.handset #right .bar h2{display:none}
+.handset #right .bar .group{padding:2px;gap:1px}
+.handset #right .bar .group button{min-height:calc(var(--touch) - 6px);min-width:40px;font-size:13px;padding:3px 9px}
+.handset #right .bar .phoneTools{display:flex;align-items:center;gap:1px}
+.handset .phoneTools button{height:var(--touch);min-width:42px;padding:0 5px;gap:4px;font-size:13px}
+.handset #touchTool svg{width:13px}
+.handset #touchTool svg:first-child,.handset #imageReset svg,.handset #imageFull svg{width:19px;height:19px}
+.handset #touchTool{color:var(--accent);padding-inline:8px;background:#242038;border:1px solid #494069;border-radius:10px;min-width:86px}
+.handset #screen,.handset #space{-webkit-touch-callout:none;-webkit-user-select:none;touch-action:none}
+.handset #tl{top:14px;left:12px;font-size:10px;line-height:1.3}
+.handset #tr{top:4px;right:6px;gap:3px}
+.handset #tr button,.handset #br{min-height:34px;min-width:38px;border-radius:8px;font-size:11px;padding:5px 7px;background:#080b15ac}
+.handset #br{bottom:6px;right:6px}
+.handset #mag{font-size:11px;min-width:33px;margin-left:3px}
+.handset #gesture{top:47px;white-space:nowrap}
+.handset #toast{bottom:45px;width:max-content;font-size:13px;padding:9px 13px}
+.handset #busy{align-content:center;gap:12px}
+.handset #busy button{min-height:44px}
+.handset #app #right>.rail{padding:0 7px;min-height:0;flex:none;display:flex;flex-direction:column;gap:0}
+.handset .seekline,.handset .quick{display:flex;width:100%;gap:3px;align-items:center}
+.handset .seekline{min-height:calc(var(--touch) + 3px)}
+.handset .seekline #counter{font-size:12px;min-width:55px;text-align:center}
+.handset #app .rail button,.handset #left .bar button{min-width:42px;min-height:var(--touch);font-size:13px;padding:0 7px;gap:5px}
+.handset #app .rail button svg{display:block;width:17px;height:17px}
+.handset #app .rail #back svg,.handset #app .rail #forward svg{width:21px;height:21px}
+.handset #app input[type=range]{height:var(--touch);cursor:pointer;min-width:0;touch-action:none;margin:0 6px}
+.handset #app #scrub{flex:1}
+.handset #app #slab{max-width:82px;min-width:66px;padding:2px 4px;min-height:38px;font-size:14px}
+.handset .quick{border-top:1px solid var(--line);padding:3px 0 4px}
+.handset .quick:not(:has(button:not([hidden]))){display:none}
+.handset #app .quick button{flex:1;min-width:0;padding:0 3px;line-height:1.2}
+.handset #inspect span{display:inline}
+.handset .quick button:not([aria-pressed=true]) svg{color:var(--accent)}
+.handset #app #target[aria-pressed=true]{background:#3a2d19;border-color:#89622f;color:#ffda91}
+.handset #app #left .bar{padding-inline:10px}
+.handset #app #left .optional{display:none}
+.handset #app #space{flex:1 1 auto;min-height:0;height:auto}
+.handset #app .maprail{height:calc(var(--touch) + 3px);min-height:0;gap:4px;padding:0 7px}
+.handset #app .maprail input{flex:1}
+.handset .pin{font-size:clamp(11px,2.97vw,13.5px);line-height:1.13;padding:4px;gap:4px;min-height:39px;backdrop-filter:none}
+.handset .pin b{width:21px;height:21px;font-size:11px}
+.handset #segmentKey{padding:3px 4px}
+.handset #segmentKey button{min-height:35px}
+.handset #editbar{grid-area:edit;gap:4px;padding:5px}
+.handset #editbar b{display:none}
+.handset #editbar label{display:flex;align-items:center;width:48%}
+.handset #editbar label input{flex:1}
+.handset #editbar button{height:38px;padding:5px;font-size:12px}
+.handset #phoneNav{grid-area:nav;display:flex;align-items:stretch;gap:4px;padding:6px 0 5px;min-width:0}
+.handset #phoneNav button{position:relative;flex-direction:column;flex:1;gap:4px;padding:5px 0;min-width:0;font-size:11.5px;line-height:1.18;font-weight:550;border-radius:12px;min-height:54px;color:#b5bdd3}
+.handset #phoneNav button svg{height:21px;width:21px}
+.handset #phoneNav button[aria-pressed=true]{color:#d8cdff;background:#29223f;border-color:#4b3b70}
+.handset #phoneNav button.nextStep:after{content:"";position:absolute;top:7px;left:calc(50% + 13px);background:var(--mint);width:7px;height:7px;border-radius:50%}
+.handset #phoneNav button.endMode{color:var(--gold)}
+.handset #touchHint{display:block;text-align:center;color:#acb6cf;letter-spacing:.02px;font-size:12px;padding:7px 3px 6px;line-height:1.3;border-top:1px solid var(--line)}
+.handset #touchHint:empty{display:none}
+.handset.focus #app{grid-template-areas:"view";grid-template-rows:1fr;grid-template-columns:1fr;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.handset.focus #app :is(header,footer,#phoneNav,#editbar,#touchHint){display:none}
+.handset.focus #app #right{border:0;border-radius:0}
+.handset.focus #imageFull{color:var(--gold);background:#352919}
+.handset.focus #app #right .quick{display:none}
+.handset dialog{overscroll-behavior:contain;overflow:auto;max-height:calc(100dvh - var(--safeB) - var(--safeT) - 9px)}
+.handset #dlg{width:100%;max-width:540px;border-radius:21px 21px 0 0;margin:auto auto 0;padding:12px 17px calc(18px + var(--safeB));background:#151827;border-bottom:0}
+.handset #dlg>.row:first-child{position:sticky;top:-13px;background:#151827;z-index:1;padding:3px 0 5px;gap:4px;flex-wrap:nowrap}
+.handset #dlg h3{margin:0;line-height:1.18;font-size:19px}
+.handset #dlg button,.handset #reader button{min-height:44px;font-size:14px}
+.handset #dlg button[aria-label=Close]{min-width:44px;font-size:18px}
+.handset #dlg .ctrlGrid input,.handset #dlg select{font-size:16px}
+.handset #dlg p{font-size:15px}
+.handset #dlg .noteTag{font-size:12px;color:var(--accent);margin:0 0 10px}
+.handset #dlg .ok{color:var(--mint)}
+.handset #dlg .miss{color:var(--hot)}
+.handset #dlg #buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.handset #dlg #buttons:empty{display:none}
+.handset #dlg #buttons button{margin:0!important;flex:auto}
+.handset #dlg .sheetRows{display:grid;gap:7px;margin:7px 0}
+.handset #dlg .sheetRows button{margin:0;text-align:left;justify-content:start;white-space:normal;gap:12px;background:#1e2334;border:1px solid #33384c;border-radius:12px;min-height:51px;padding:10px 12px}
+.handset #dlg .sheetRows button[aria-pressed=true]{background:#32294e;border-color:#9579e8}
+.handset .sheetRows button svg{width:21px;height:21px;color:var(--accent)}
+.handset .sheetRows small{display:block;font-weight:400;font-size:12px;margin-top:1px}
+.handset #reader{height:calc(100dvh - var(--safeT) - var(--safeB));width:100%;max-width:100%;max-height:calc(100dvh - var(--safeT) - var(--safeB));margin:var(--safeT) auto var(--safeB);border:0;border-radius:0;overflow:hidden}
+.handset #reader .readingBar{padding:4px max(6px,env(safe-area-inset-right)) 4px max(6px,env(safe-area-inset-left));gap:2px}
+.handset #reader .readingBar button{font-size:13px;padding:4px 7px;min-height:42px}
+.handset #reader #closeBook{min-width:38px}
+.handset #reader .chapterHead h2{font-size:23px}
+.handset #reader .chapterHead{gap:6px}
+.handset #reader .chapterHead button{font-size:12px;padding:5px 8px}
+.handset #reader .chapterLink,.handset #reader .caseLink{min-width:0}
+.handset #reader .actionsRow button,.handset #reader .tSwitch button{white-space:normal}
+.handset #chapter{padding:16px max(14px,env(safe-area-inset-right)) 26px max(14px,env(safe-area-inset-left))}
+.handset #reader .caseLink .number{flex:none}
+@media(max-width:370px){
+ .handset #app #left .bar h2{font-size:13px;white-space:nowrap}
+ .handset #app #left .bar{padding-inline:6px}
+ .handset #app #left .bar button{font-size:12px;padding-inline:4px}
+ .handset #app header #phoneContents span,.handset #touchTool svg:first-child{display:none}
+ .handset #app #touchTool{min-width:0;padding-inline:5px}
+ .handset #app #right .bar .group button{min-width:35px;padding-inline:5px}
+ .handset #reader .readingBar button{font-size:12px;padding:4px}
+ .handset #app .rail button{font-size:12px;gap:3px}
+ .handset #app #actions button{font-size:12px;padding-inline:6px}
+ .handset #app .pin{font-size:10px}
+}
+@media(max-height:730px){
+ .handset{--touch:40px}
+ .handset #app header{min-height:46px;padding:2px 0}
+ .handset #app footer{min-height:54px;padding-block:5px}
+ .handset #phoneNav{padding:3px 0}
+ .handset #phoneNav button{min-height:47px;font-size:11px;gap:2px}
+ .handset #app #touchHint{display:none}
+ .handset #segmentKey button{min-height:29px}
+}
+@media(max-height:635px){
+ .handset #app main{min-height:344px}
+ .handset #app{height:auto;min-height:100dvh}
+ .handset #app.anatomySlot main{min-height:392px}
+ .handset #app #segmentKey button{min-height:24px;padding-block:2px}
+ .handset #app .maprail{height:38px}
+ .handset #app #caseInfo h3{font-size:15px}
+ .handset #app #left .bar{height:43px}
+ .handset #app #segmentKey .keyRow{gap:0}
+ .handset #app .pin{font-size:10px;min-height:32px}
+ .handset #app #right{min-height:344px}
+ .handset.focus #app #right{min-height:0}
+ .handset.focus #app{height:100dvh}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .handset{--pad:6px;--touch:40px}
+ .handset:not(.focus) #app{
+   grid-template-areas:"mast view" "case view" "edit view" "nav view";
+   grid-template-columns:clamp(188px,30vw,272px) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;column-gap:8px;
+   height:100dvh;min-height:0;padding-block:max(4px,var(--safeT)) max(4px,var(--safeB))
+ }
+ .handset #app main,.handset #app.anatomySlot main,.handset #app #right,.handset #app #space{min-height:0}
+ .handset #app header #phoneContents span,.handset #app header .voxelMark{display:none}
+ .handset #app header:has(#scorebar:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto auto;row-gap:0}
+ .handset #app header:has(#scorebar:not([hidden])) .brand h1{display:none}
+ .handset #app header:has(#scorebar:not([hidden]))>.row:last-child{display:contents}
+ .handset #app header #scorebar{grid-area:2/1;max-width:none;justify-content:start;text-align:left}
+ .handset #app header #phoneContents{grid-area:1/2/3/3}
+ .handset #app header #moreMenu{grid-area:1/3/3/4}
+ .handset #app header .brand{display:block;white-space:normal}
+ .handset #app header .brand h1{font-size:13px}
+ .handset #app #caseInfo #kicker{letter-spacing:1px}
+ .handset #app header button{padding:0;min-width:38px}
+ .handset #app header .wordmark{font-size:14px}
+ .handset #app footer{display:flex;flex-direction:column;align-items:start;justify-content:center;min-height:0;overflow:auto;gap:8px;padding:8px 2px}
+ .handset #app #caseInfo{flex:none}
+ .handset #app #caseInfo h3{font-size:16px}
+ .handset #app #actions{margin:0}
+ .handset #app #sub{display:block;margin-top:4px}
+ .handset #phoneNav{display:grid;grid-template-columns:1fr 1fr;gap:3px;position:static}
+ .handset #phoneNav button{min-height:46px}
+ .handset #app #right>.rail{flex-direction:row;min-height:45px;gap:4px;padding-inline:3px}
+ .handset .seekline{flex:1;min-width:0;gap:0}
+ .handset #app .seekline button{min-width:35px;padding:0}
+ .handset #app .quick{width:auto;border:none;gap:2px;padding:0}
+ .handset #app .quick button{font-size:12px;padding:0 6px}
+ .handset #app .quick button svg{display:none}
+ .handset #app #left{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,25%,170px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"anatomy toggles" "anatomy key" "anatomy rotate"}
+ .handset:not(.anatomy) #app #left{display:none}
+ .handset #app #space{grid-area:anatomy}
+ .handset #app #left .bar{grid-area:toggles;flex-direction:column;height:auto;padding:2px 0;gap:0}
+ .handset #app #left .bar h2,.handset #left .bar .grow,.handset .maprail small,.handset #app #home svg,.handset #deg{display:none}
+ .handset #app #left .bar button{min-height:34px;width:100%;font-size:12px}
+ .handset #app #segmentKey{grid-area:key;overflow-y:auto;min-height:0;border:0;align-self:center;max-height:100%}
+ .handset #app #segmentKey .keyRows{display:block}
+ .handset #app #segmentKey button{min-height:26px;width:100%;justify-content:flex-start;white-space:normal;text-align:left}
+ .handset #app .maprail{grid-area:rotate;height:auto;flex-direction:column;padding:0;gap:0}
+ .handset #app .maprail input{height:30px;flex:none;width:90%}
+ .handset #app #home{min-height:32px}
+ .handset #app .pin{font-size:10px;min-height:33px}
+ .handset #app #editbar{overflow:auto;max-height:130px}
+ .handset #app #editbar label{width:100%}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:760px){
+ .handset #app .quick button{font-size:0;gap:0;min-width:36px;padding:0 5px}
+ .handset #app .quick button svg{display:block}
+ .handset #app #touchTool{min-width:0;padding-inline:5px}
+ .handset #touchTool svg:first-child{display:none}
+ .handset #app #right .bar .group button{min-width:34px;padding-inline:5px}
+ .handset #app header .brand h1{font-size:12px}
+ .handset #app #sub{display:none}
+}
+
+@media(orientation:landscape) and (max-height:360px){
+ .handset #app #left .bar,.handset #app .maprail{flex-direction:row;gap:2px}
+ .handset #app #left .bar button,.handset #app #home{font-size:0;gap:0;min-height:38px;padding:0}
+ .handset #app .maprail input{flex:1;width:0}
+ .handset #app #home{min-width:36px}
+ .handset #app #home svg{display:block}
+ .handset #app #segmentKey button{min-height:24px;padding:2px 3px}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:650px){
+ .handset:not(.focus) .seekline:has(#slab:not([hidden])) #counter{
+  position:absolute;bottom:55px;left:50%;transform:translateX(-50%);pointer-events:none;
+  padding:5px;border-radius:6px;background:#080b15ac;color:#edf2ff
+ }
+}
+
 </style><meta name="referrer" content="no-referrer"></head><body>
 <div id="app">
 <header>
@@ -231,7 +477,7 @@ header .group button{min-width:0;padding-inline:11px}
 <h1>ICA Aneurysm Atlas</h1>
 </div>
 <div class="group"><button id="contents" data-icon="list" aria-haspopup="dialog" title="Table of contents">Contents</button><button id="explore" data-icon="book">Explore</button><button id="quiz" title="Score target placement and branch identification" data-icon="target">Challenge</button></div>
-<div class="row"><div class="row" id="scorebar" hidden></div><button id="edit" data-icon="edit" title="Review and edit scoring targets"><span class="optional">Edit targets</span></button><button id="controls" data-icon="settings" title="Mouse, trackpad and image controls"><span>Controls</span></button><button id="guide" data-icon="help" title="Viewer guide"><span class="slim">Guide</span></button></div>
+<div class="row"><div class="row" id="scorebar" hidden></div><button id="phoneContents" class="mobileOnly" aria-label="Contents" aria-haspopup="dialog" data-icon="list"><span>Contents</span></button><button id="moreMenu" class="mobileOnly" aria-label="Viewer menu" aria-haspopup="dialog" data-icon="more"></button><button id="edit" data-icon="edit" title="Review and edit scoring targets"><span class="optional">Edit targets</span></button><button id="controls" data-icon="settings" title="Mouse, trackpad and image controls"><span>Controls</span></button><button id="guide" data-icon="help" title="Viewer guide"><span class="slim">Guide</span></button></div>
 </header>
 <div id="editbar" hidden class="row">
 <b>Target editor</b><span id="edmsg" class="grow"></span>
@@ -247,6 +493,7 @@ header .group button{min-width:0;padding-inline:11px}
 </section>
 <section id="right">
 <div class="bar"><h2 class="slim">MRA</h2><div class="group"><button id="ax">Axial</button><button id="mip" title="Sliding maximum intensity projection">MIP</button><button id="rot" title="Rotating MIP of the actual MRA">3D</button></div>
+<div class="mobileOnly phoneTools"><button id="touchTool" aria-label="Image tools" aria-haspopup="dialog">Browse</button><button id="imageReset" data-icon="reset" title="Reset image"></button><button id="imageFull" title="Expand image" aria-label="Expand image"></button></div>
 <div class="grow"></div><div class="tools">
 <button id="mark" title="Navigate (M) • Click to mark, drag to browse" data-icon="target"></button><button id="pan" title="Pan image (P)" data-icon="pan"></button><button id="zoomTool" title="Zoom by dragging up or down (V)" data-icon="magnify"></button><button id="level" data-icon="contrast" title="Window and level (W)"></button>
 <div class="vline"></div><button id="out" data-icon="minus" title="Zoom out (-)"></button><button id="in" data-icon="plus" title="Zoom in (+)"></button><button id="reset" data-icon="reset" title="Reset image (R)"></button>
@@ -255,12 +502,19 @@ header .group button{min-width:0;padding-inline:11px}
 <canvas id="img" tabindex="0" aria-label="MRA. Scroll or drag to browse. Click to mark a finding. See Controls for more options."></canvas>
 <div id="tl" class="over"></div><div id="tr" class="over"><button id="sampling" title="Toggle interpolated detail or individual pixels">Detail</button><button id="native" title="Toggle one source pixel per screen pixel">1:1</button><span id="mag"></span></div><div id="bl" class="over"></div><button id="br" class="over" title="Set window width and level"></button><div id="gesture" hidden></div><div id="toast" hidden role="status"></div><div id="busy">Opening MRA…</div>
 </div>
-<div class="rail"><button id="back" title="Previous slice" data-icon="prev"></button><span id="counter" class="num"></span><input id="scrub" type="range" aria-label="Image slice or MIP angle" min="1"><button id="forward" title="Next slice" data-icon="next"></button>
+<div class="mobileOnly" id="touchHint"></div>
+<div class="rail"><div class="seekline"><button id="back" title="Previous slice" data-icon="prev"></button><span id="counter" class="num"></span><input id="scrub" type="range" aria-label="Image slice or MIP angle" min="1"><button id="forward" title="Next slice" data-icon="next"></button>
 <select hidden id="slab" aria-label="MIP thickness"><option>3 mm</option><option selected>6 mm</option><option>10 mm</option><option>16 mm</option></select>
-<button id="key" data-icon="key" title="Go to key slice (K)">Key slice</button><button id="inspect" title="Magnify the finding (Z)" data-icon="magnify"><span class="optional">Inspect</span></button><button id="target" data-icon="eye">Target</button></div>
+</div><div class="quick"><button id="key" data-icon="key" title="Go to key slice (K)">Key slice</button><button id="inspect" aria-label="Inspect finding" title="Magnify the finding (Z)" data-icon="magnify"><span class="optional">Inspect</span></button><button id="target" aria-label="Target" data-icon="eye">Target</button></div></div>
 </section>
 </main>
 <footer aria-live="polite"><div id="caseInfo"><div id="kicker" class="eyebrow"></div><h3 id="title"></h3><small id="sub"></small></div><div id="lesson"></div><div id="actions"></div></footer>
+<nav class="mobileOnly" id="phoneNav" aria-label="Study tools">
+<button id="showImage" aria-controls="right" data-icon="layers">MRA</button>
+<button id="showModel" aria-controls="left" data-icon="vessel">Anatomy</button>
+<button id="notes" aria-haspopup="dialog" data-icon="book"><span id="notesLabel">Notes</span></button>
+<button id="roundButton" data-icon="target"><span id="roundLabel">Challenge</span></button>
+</nav>
 <dialog id="reader" aria-labelledby="chapterTitle">
 <div class="readingBar">
 <button data-page="index" id="bookIndex" aria-label="Table of contents" data-icon="list">Contents</button>
@@ -279,6 +533,11 @@ header .group button{min-width:0;padding-inline:11px}
 const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent), base=structuredClone(D),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), TAU=2*Math.PI;
 const cleanApp=$('app').outerHTML;
 const icons={
+more:'M5 12h.2M12 12h.2M19 12h.2',
+chevron:'M6 9l6 6 6-6',
+layers:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+vessel:'M10 22v-4c0-4 6-3 6-7s-5-4-5-9M12 6c-4 1-6 1-9 5M16 10l4-4M10 18l-5-3M19 7l2 1',
+collapse:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
 list:"M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5",
 settings:'M3 6h3m4 0h11M3 12h10m4 0h4M3 18h4m4 0h10M6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m-6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
 book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
@@ -292,7 +551,7 @@ pan:'M2 12h20m-10 10V2M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3',
 full:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',eye:'M2 12Q12-4 22 12Q12 28 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
 key:'M6 3h12v18l-6-5-6 5z'};
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
-document.querySelectorAll('[data-icon]').forEach(b=>{b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)); if(!b.innerText.trim())b.setAttribute('aria-label',b.title)});
+document.querySelectorAll('[data-icon]').forEach(b=>{b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)); if(!b.innerText.trim()&&!b.hasAttribute('aria-label'))b.setAttribute('aria-label',b.title)});
 const cases=[
 ['Petrous ICA','Left petrous ICA','Petrous segment · C2','Follow the ICA through the carotid canal. Compare the left-sided contour at the bend with the smaller, more uniform vessel on the right.'],
 ['Meningohypophyseal','Right meningohypophyseal trunk','Cavernous segment · C4','Look along the posterior bend of the cavernous ICA. The meningohypophyseal trunk usually arises here, proximal to the inferolateral trunk.'],
@@ -508,6 +767,7 @@ const currentCase=()=>bonusActive?bonusInfo:cases[id];
 const data=()=>bonusActive?D[7].bonus:D[id], can=$('img'), cache=new Map();
 let toastTimer,peak=null,proj=null,unit=1,tx=0,ty=0,hotTimer;
 function toast(str,delay=2900){
+ if(phone())str=str.replaceAll('Click','Tap').replaceAll('click','tap');
  $('toast').textContent=str;$('toast').hidden=!str;clearTimeout(toastTimer);
  if(str)toastTimer=setTimeout(()=>$('toast').hidden=true,delay)
 }
@@ -547,6 +807,7 @@ async function volume(j){
  if(cache.size>=3)cache.delete(cache.keys().next().value);cache.set(j,a);return a
 }
 async function load(j,bonus=false,fromModel=false){
+ if(phone())panel(false,false);
  cancelGesture();clearSegment();bonusActive=j===7&&bonus;inverted=false;
  let t=++token;id=j;vol=null;current=null;kind='ax';tool='mark';drag=null;spin=0;
  if(!fromModel){nativeScale=false;zoom=1;panX=panY=0}
@@ -624,11 +885,11 @@ function render(rebuild=true){
   let r=Math.max(rx,ry)*unit;
   if(editing){ctx.beginPath();ctx.ellipse(a,b,rx*unit,ry*unit,0,0,TAU);ctx.stroke();ctx.fillStyle='#ffbb4930';ctx.fill()}
   else{
-   r=Math.max(12,r+5);ctx.beginPath();for(let i=0;i<4;i++)ctx.arc(a,b,r,i*Math.PI/2+.21,(i+1)*Math.PI/2-.21),ctx.moveTo(a+r*Math.cos((i+1)*Math.PI/2+.21),b+r*Math.sin((i+1)*Math.PI/2+.21));ctx.stroke();
-   let dir=a<W*.5?-1:1,vy=b>H*.6?-1:1;ctx.beginPath();ctx.moveTo(a+dir*r*.72,b+vy*r*.72);ctx.lineTo(a+dir*(r*.72+23),b+vy*(r*.72+23));ctx.lineTo(a+dir*(r*.72+43),b+vy*(r*.72+23));ctx.stroke()
+   r=Math.max(12,r+5);
+   ctx.beginPath();ctx.arc(a,b,r,0,TAU);ctx.stroke()
   }
  }
- if(mark&&inView(mark[2])){
+ if(mark&&inView(mark[2])&&!(mode==='explore'&&showTarget&&hit(mark))){
   let [a,b]=point(...mark);ctx.strokeStyle=graded?(hit(mark)?'#56f5c6':'#ff806f'):'#78ddff';ctx.lineWidth=2;
   ctx.beginPath();ctx.arc(a,b,5,0,TAU);ctx.stroke();ctx.beginPath();
   for(let [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){ctx.moveTo(a+7*x,b+7*y);ctx.lineTo(a+13*x,b+13*y)}ctx.stroke()
@@ -655,6 +916,7 @@ function render(rebuild=true){
  if(editing)editUI()
 }
 function updateTools(){
+ syncTouchTools();
  let hidden=(mode==='challenge'&&!graded)||mystery;
  for(let k of ['ax','mip','rot','mark','pan','zoomTool','level','target'])$(k).setAttribute('aria-pressed',k===kind||k===tool||(k==='target'&&showTarget));
  $('target').title=showTarget?'Hide target (T)':'Reveal target on the key slice (T)';$('key').hidden=hidden;$('inspect').hidden=hidden;$('target').hidden=hidden||editing;$('slab').hidden=kind!=='mip';
@@ -671,12 +933,15 @@ function view(k){
 }
 function seek(k){
  if(!vol)return;
- if(kind==='rot')spin=clamp(Math.round(k),-180,180);
- else sl=clamp(Math.round(k),1,data().n);render()
+ const spinView=kind==='rot',next=spinView?clamp(Math.round(k),-180,180):clamp(Math.round(k),1,data().n);
+ if(next===(spinView?spin:sl))return;
+ if(spinView)spin=next;else sl=next;
+ render()
 }
 function step(n){seek(kind==='rot'?spin+n*3:sl+n)}
 function jump(k,reset=false){
  if(!vol)return;
+ if(phone()&&modelOpen)panel(false,false);
  toast('');
  if(reset||kind==='rot'){nativeScale=false;zoom=1;panX=panY=0}
  kind='ax';sl=k;tool='mark';updateTools();render()
@@ -687,10 +952,10 @@ function setViewOffset(x,y,scale=unit){
  const maxX=current.w*scale*.48,maxY=current.h*current.ratio*scale*.48;
  panX=clamp(x,-maxX,maxX);panY=clamp(y,-maxY,maxY)
 }
-function zoomBy(f,x=can.clientWidth/2,y=can.clientHeight/2){
+function zoomBy(f,x=can.clientWidth/2,y=can.clientHeight/2,repaint=true){
  nativeScale=false;let old=zoom;zoom=clamp(zoom*f,.025,15);let r=zoom/old;
  if(current)setViewOffset(panX*r+(x-can.clientWidth/2)*(1-r),panY*r+(y-can.clientHeight/2)*(1-r),Math.min(can.clientWidth/current.w,can.clientHeight/(current.h*current.ratio))*zoom);
- render(false)
+ if(repaint)render(false)
 }
 function usePoint(x,y){
  if(!vol||!current)return;
@@ -709,12 +974,12 @@ function usePoint(x,y){
    if(document.body.classList.contains('focus'))toggleFocus();
    mystery=false;updateTools();footer();toast('Matched · '+currentCase()[1]);drawModel();
    pins[activeSite()].animate([{boxShadow:'0 0 0 0 #ffcf70'},{boxShadow:'0 0 0 14px #ffcf7000'}],{duration:820,iterations:2});
-   if(innerWidth<935)$('space').scrollIntoView({behavior:'smooth',block:'center'})
+   if(phone())panel(true);else if(innerWidth<935)$('space').scrollIntoView({behavior:'smooth',block:'center'})
   }else toast(mystery?'Outside the marked region. Try another location.':'Outside the marked region. Use Target to reveal the finding.')
  }else{toast('Mark placed on slice '+sl+'. Select a site on the model.');footer()}
  render(false)
 }
-function toggleFocus(){document.body.classList.toggle('focus');requestAnimationFrame(()=>{drawModel();render(false)})}
+function toggleFocus(){if(phone()&&modelOpen)panel(false);document.body.classList.toggle('focus');syncTouchTools();requestAnimationFrame(()=>{drawModel();render(false)})}
 $('focusBtn').onclick=toggleFocus;
 $('in').onclick=()=>zoomBy(1.4);$('out').onclick=()=>zoomBy(1/1.4);
 $('reset').onclick=()=>{cancelGesture();inverted=false;nativeScale=false;[windowW,windowC]=vesselWindows[id];zoom=1;panX=panY=spin=0;tool='mark';updateTools();render()};
@@ -723,14 +988,16 @@ $('back').onclick=()=>step(-1);$('forward').onclick=()=>step(1);
 $('key').onclick=()=>{if(mode==='explore')mark=null;jump(data().key,true)};
 function showModelSlice(){
  if(!vol)return;
+ if(phone())panel(false,false);
  cancelGesture();toast('');
  if(mode==='explore')mark=null;
  kind='ax';sl=data().key;centerZ=sl;
  updateTools();render();
- if(innerWidth<935)$('right').scrollIntoView({behavior:'smooth',block:'center'})
+ if(!phone()&&innerWidth<935)$('right').scrollIntoView({behavior:'smooth',block:'center'})
 }
 function inspectFinding(){
  if(!vol)return;
+ if(phone()&&modelOpen)panel(false,false);
  cancelGesture();toast('');
  const d=data(),[x,y]=d.roi[d.key];
  kind='ax';sl=d.key;centerZ=sl;tool='mark';nativeScale=false;
@@ -851,7 +1118,7 @@ function updateCursor(){
 }
 function chooseTool(k){
  cancelGesture();tool=k;updateTools();render(false);
- toast(k==='auto'?'Drag a box to window from its pixels.':k==='level'?'Horizontal adjusts width · Vertical adjusts level':k==='zoomTool'?'Drag up to zoom in. Drag down to zoom out.':k==='pan'?'Drag to pan. Press M to navigate.':'',2100)
+ toast(k==='auto'?'Drag a box to window from its pixels.':k==='level'?'Horizontal adjusts width · Vertical adjusts level':k==='zoomTool'?'Drag up to zoom in. Drag down to zoom out.':k==='pan'?(phone()?'Drag to pan. Select Browse to scroll.':'Drag to pan. Press M to navigate.'):'',2100)
 }
 function flipImage(){
  if(kind==='rot'){toast('Inversion is available on axial images and sliding MIPs.');return}
@@ -863,9 +1130,9 @@ function actionsPanel(){
  dialog('Image controls',
  '<div class="ctrlGrid"><label>Width<input type="number" min="1" max="8192" id="exactW" step="any" value="'+Math.round(windowW)+'"></label><label>Level<input type="number" min="-4096" max="8192" id="exactL" step="any" value="'+Math.round(windowC)+'"></label></div>'+
  '<div class="cmds"><button id="applyWL" class="primary">Apply W/L</button><button id="vesselWL" class="outline">Vessels</button><button id="origWL" class="outline">PACSbin '+d.win.join(' / ')+'</button><button class="outline" id="autoWL">Window from ROI</button></div>'+
- '<h4>Left drag</h4><div class="cmds"><button class="outline" id="pickNav">Navigate</button><button class="outline" id="pickLevel">Window / level</button><button class="outline" id="pickPan">Pan</button><button class="outline" id="pickZoom">Zoom</button></div>'+
+ '<h4>'+(phone()?'One-finger drag':'Left drag')+'</h4><div class="cmds"><button class="outline" id="pickNav">Navigate</button><button class="outline" id="pickLevel">Window / level</button><button class="outline" id="pickPan">Pan</button><button class="outline" id="pickZoom">Zoom</button></div>'+
  '<div class="cmds"><button id="inv" class="outline">'+(inverted?'Restore grayscale':'Invert grayscale')+'</button><button class="outline" id="fit">Fit image</button><button class="outline" id="clearView">Reset view</button></div>'+
- '<p class="infoLine">Right-click or select the W/L readout to reopen this menu.</p>',[['Mouse and trackpad',controlPanel]]);
+ '<p class="infoLine">'+(phone()?'Tap the W/L readout to reopen this menu.':'Right-click or select the W/L readout to reopen this menu.')+'</p>',[['Mouse and trackpad',controlPanel]]);
  const close=()=>$('dlg').close();
  function exact(){
   let w=$('exactW').valueAsNumber,c=$('exactL').valueAsNumber;
@@ -948,7 +1215,7 @@ function buttonMode(e){
  if(e.shiftKey)return 'level';
  if(e.altKey)return 'zoomTool';
  if(e.ctrlKey||e.metaKey)return 'browse';
- return tool==='mark'?(kind==='rot'?'rotate':cfg.left):tool
+ return tool==='mark'?(kind==='rot'?'rotate':e.pointerType==='touch'?'browse':cfg.left):tool
 }
 function begin(e,multi=false){
  const action=buttonMode(e);
@@ -986,14 +1253,14 @@ can.onpointermove=e=>{
  if(e.pointerType==='touch'&&touchPoints.has(e.pointerId)){
   touchPoints.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
   if(pinch&&touchPoints.size>=2){
-   let next=pinchBasis();zoomBy(next.len/pinch.len,pinch.x,pinch.y);
+   let next=pinchBasis();zoomBy(next.len/pinch.len,pinch.x,pinch.y,false);
    setViewOffset(panX+next.x-pinch.x,panY+next.y-pinch.y);pinch=next;render(false);return
   }
  }
  if(!drag||drag.pointer!==e.pointerId&&drag.pointer!==undefined)return;
  chord(e);if(drag.released||!e.buttons&&e.pointerType==='mouse')return;
  const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;
- if(!drag.move&&Math.hypot(dx,dy)<4)return;
+ if(!drag.move&&Math.hypot(dx,dy)<(e.pointerType==='touch'?7:4))return;
  if(!drag.move){cancelTap();drag.move=true;gestureName(drag.action);toast('')}
  switch(drag.action){
   case 'level':
@@ -1024,7 +1291,7 @@ can.onpointerup=e=>{
  const a=drag;drag=null;$('gesture').hidden=true;updateCursor();
  if(a.action==='auto'&&a.move){autoWindow(a);return}
  if(a.action==='level'||tool==='level')render(false);
- if(a.move||a.multi||Math.hypot(e.offsetX-a.x,e.offsetY-a.y)>=4)return;
+ if(a.move||a.multi||Math.hypot(e.offsetX-a.x,e.offsetY-a.y)>=(e.pointerType==='touch'?7:4))return;
  if(a.mask===2){actionsPanel();return}
  if(a.mask!==1)return;
  if(a.alt){setViewOffset(panX+can.clientWidth/2-a.x,panY+can.clientHeight/2-a.y);render(false);return}
@@ -1082,7 +1349,7 @@ function selectSite(j){
 }
 function openModelSite(j){
  if(editing)return;
- if(mystery){toast('Use Reveal to see the finding in Blind scan.');return}
+ if(mystery){if(phone())panel(false);toast('Use Reveal to see the finding in Blind scan.');return}
  if(challenge()&&!graded){selectSite(j);return}
  if(j===activeSite()&&vol){showModelSlice();return}
  if(challenge())return;
@@ -1094,6 +1361,9 @@ function action(name,fn,cls='',disabled=false){
  let btn=document.createElement('button');btn.innerHTML=name;btn.className=cls;btn.disabled=disabled;btn.onclick=fn;$('actions').append(btn)
 }
 function footer(){
+ updateCaseBar();if(phone())mobileCase()
+}
+function updateCaseBar(){
  const cc=currentCase(),unseen=challenge()&&!graded||mystery;
  $('kicker').textContent=bonusActive?(challenge()?'Bonus  /  +1 point':'Case 08  /  Bonus'):challenge()?'Challenge  /  '+clean(round+1)+' of '+clean(order.length):mystery?'Find the lesion':'Case '+clean(id+1)+'  /  09';
  $('title').textContent=unseen?(bonusActive?'Find the second finding':mystery?'Where is the finding?':'Localize the finding'):cc[1];
@@ -1107,7 +1377,7 @@ function footer(){
  }
  if(mystery){
   l.innerHTML='Scroll through the MRA and click the outpouching. A correct click reveals its location on the ICA model.';
-  action('Reveal',()=>{mystery=false;showTarget=true;mark=null;jump(data().key,true);refresh()},'outline',!vol);action('Shuffle',shuffleImage,'primary');return
+  action('Reveal',()=>{if(phone())panel(false,false);mystery=false;showTarget=true;mark=null;jump(data().key,true);refresh()},'outline',!vol);action('Shuffle',shuffleImage,'primary');return
  }
  if(!challenge()){
   if(id===7){
@@ -1142,6 +1412,7 @@ function shuffleImage(){
 }
 function grade(skip){
  if(graded||!vol||(!skip&&(!mark||choice<0)))return;
+ if(phone())panel(false,false);
  let lesion=!skip&&hit(mark),site=!skip&&choice===activeSite();
  if(skip){choice=-1;mark=null}
  if(bonusActive)bonusResult={lesion,site,skip,pts:Number(lesion&&site)};
@@ -1164,7 +1435,7 @@ function dialog(title,body,buttons=[]){
  let d=$('dlg');d.innerHTML='<div class="row"><h3>'+title+'</h3><button title="Close" aria-label="Close">✕</button></div>'+body+'<div id="buttons"></div>';
  d.querySelector('button').onclick=()=>d.close();
  for(let [label,fn,cls] of buttons){let b=document.createElement('button');b.textContent=label;b.className=cls||'outline';b.style.marginRight='7px';b.onclick=()=>{d.close();fn()};$('buttons').append(b)}
- if(!d.open)d.showModal()
+ if(!d.open)d.showModal();d.scrollTop=0
 }
 function summary(){
  let pts=results.reduce((s,r)=>s+r.pts,0),missed=results.filter(r=>r.pts<2).map(r=>r.id);
@@ -1242,9 +1513,145 @@ $('save').onclick=()=>{
  editing=false;changed=true;jump(data().key,true);refresh();
  dialog('Targets updated','<p>Changes are in this session. Download a new standalone copy to keep all edits, including updates to previous cases. Your original file stays unchanged.</p>',[['Back to atlas',()=>{}],['Download HTML',exportCopy,'primary']])
 };
+// These panels share the same viewer state and targets as the desktop layout.
+const phoneQuery=typeof matchMedia==='function'?matchMedia('(max-width:934px), (max-width:1024px) and (max-height:540px)'):null;
+const phone=()=>!!phoneQuery?.matches;
+let modelOpen=false;
+const touchActions={
+ mark:['Browse','target','Swipe up through slices. Tap to mark.'],
+ pan:['Pan','pan','Drag the image in any direction.'],
+ zoomTool:['Zoom','magnify','Drag up to enlarge or down to shrink.'],
+ level:['W/L','contrast','Drag horizontally for width, vertically for level.'],
+ auto:['ROI','full','Draw a box to set the window.']
+};
+function syncTouchTools(){
+ if(!phone())return;
+ const [text,symbol]=touchActions[tool];
+ const label=tool==='mark'&&kind==='rot'?'Rotate':text;
+ $('touchTool').innerHTML=icon(symbol)+'<span>'+label+'</span>'+icon('chevron');
+ $('touchTool').setAttribute('aria-label','Image tools. Current tool: '+label);
+ $('touchHint').textContent=tool!=='mark'?touchActions[tool][2]:editing?'Tap to position the scoring region':kind==='rot'?'Drag to rotate · Tap a vessel for its source slice':kind==='mip'?'Swipe to scroll · Tap a vessel for its source slice':'Swipe to scroll · Pinch to zoom · Tap to mark';
+ can.setAttribute('aria-label',kind==='ax'?'Axial MRA. Swipe to browse slices. Pinch to zoom. Tap to mark.':'MRA projection. Tap a vessel to open its source slice.');
+ $('imageFull').setAttribute('aria-label',document.body.classList.contains('focus')?'Restore viewer':'Expand image');
+ $('imageFull').innerHTML=icon(document.body.classList.contains('focus')?'collapse':'full');
+ const spinView=kind==='rot';
+ $('back').setAttribute('aria-label',spinView?'Rotate left':'Previous slice');
+ $('forward').setAttribute('aria-label',spinView?'Rotate right':'Next slice')
+}
+function panel(anatomy,paint=true){
+ if(!phone())return;
+ modelOpen=anatomy&&!editing;
+ cancelGesture();
+ if(modelOpen)document.body.classList.remove('focus');
+ document.body.classList.toggle('anatomy',modelOpen);
+ $('app').classList.toggle('anatomySlot',modelOpen);
+ $('showImage').setAttribute('aria-pressed',!modelOpen);
+ $('showModel').setAttribute('aria-pressed',modelOpen);
+ syncTouchTools();
+ if(paint){
+  if(modelOpen)drawModel();
+  else render(true)
+ }
+}
+function mobileCase(){
+ if(!phone())return;
+ const quiz=challenge(),hidden=mystery||quiz&&!graded;
+ const note=$('notesLabel'),roundBtn=$('roundButton');
+ $('showModel').disabled=roundBtn.disabled=editing;
+ $('notes').disabled=false;
+ note.textContent=editing?'Editor':hidden?'Steps':quiz?'Feedback':'Notes';
+ $('roundLabel').textContent=quiz?'Exit quiz':mystery?'Explore':'Challenge';
+ roundBtn.classList.toggle('endMode',quiz||mystery);
+ $('showModel').classList.toggle('nextStep',quiz&&!graded&&!!mark&&choice<0);
+ $('showImage').classList.toggle('nextStep',quiz&&!graded&&choice>=0&&!mark);
+ $('notes').classList.toggle('nextStep',quiz&&graded);
+ const btns=Array.from($('actions').children);
+ if(!quiz&&!mystery&&!editing){
+  const [other,prev,next]=btns;
+  if(id===7)other.textContent=bonusActive?'Main':'Bonus';
+  else other.classList.add('movedToNotes');
+  for(const [b,arrow,name] of [[prev,'prev','Previous case'],[next,'next','Next case']]){
+   b.classList.add('caseStep');b.innerHTML=icon(arrow);b.setAttribute('aria-label',name)
+  }
+ }else if(quiz){
+  const mine=btns.find(b=>b.textContent==='My mark');if(mine)mine.classList.add('movedToNotes');
+  if(!graded){
+   $('title').textContent=!mark?(bonusActive?'Mark the second finding':'Mark the finding'):choice<0?'Select the origin on Anatomy':cases[choice][0];
+   $('sub').textContent=mark?'Marked on slice '+mark[2]:'Tap the axial MRA';
+   if(choice>=0&&!mark)$('sub').textContent='Selected · '+cases[choice][0]
+  }else{
+   const result=bonusActive?bonusResult:results.at(-1);
+   $('kicker').textContent=(bonusActive?'Bonus · ':'')+(result.skip?'Skipped':(result.lesion?'Hit':'Miss')+' · '+(result.site?'Origin correct':'Origin missed'));
+  }
+ }
+ if(editing){$('title').textContent='Edit targets';$('kicker').textContent='Case '+clean(id+1)}
+}
+function sheet(title,rows,copy=''){
+ cancelGesture();
+ const html=rows.map(([ico,label,detail,fn,active])=>'<button type="button"'+(typeof active==='boolean'?' aria-pressed="'+active+'"':'')+'>'+icon(ico)+'<span>'+label+(detail?'<small>'+detail+'</small>':'')+'</span></button>').join('');
+ dialog(title,copy+'<div class="sheetRows">'+html+'</div>');
+ const d=$('dlg');d.scrollTop=0;
+ d.querySelectorAll('.sheetRows button').forEach((button,i)=>button.onclick=()=>{d.close();rows[i][3]()})
+}
+function phoneMenu(){
+ const items=[
+  ['help','Touch guide','Gestures, anatomy and scoring',touchGuide],
+  ['settings','Image controls','Window presets, grayscale and image size',()=>{panel(false);actionsPanel()}],
+ ];
+ if(!editing&&!challenge()){
+  items.unshift(mystery?['book','Exit blind scan','Return to Explore',()=>leave()]:['eye','Blind scan','Find a lesion without seeing the answer',shuffleImage]);
+  if(!mystery&&vol)items.push(['edit','Edit targets','Review scoring regions and save a copy',()=>{panel(false);$('edit').click()}])
+ }
+ if(challenge())items.unshift(['target',graded&&round===order.length-1?'View results':'Restart challenge','',()=>$('quiz').click()]);
+ items.push(['list','Viewer settings','Drag sensitivity and mouse controls',controlPanel]);
+ sheet('Viewer menu',items)
+}
+function touchGuide(){
+ dialog('Touch guide','<h4>Read the MRA</h4><p>Swipe up to move toward the head. Use the slider to jump, or the arrows for one slice at a time. Pinch to zoom and move two fingers together to pan. Double-tap to expand or restore the viewer.</p><h4>Change tools</h4><p>Tap Browse to choose a drag tool. In W/L, drag sideways for width or vertically for level. Choose Browse again to scroll and mark.</p><h4>Link anatomy to the scan</h4><p>In Explore, tap a numbered site on Anatomy to go to its key slice. Tap the finding on the MRA to see its site. Tap Notes for the teaching point.</p><h4>Challenge</h4><p>Tap the finding on the axial MRA, choose its origin on Anatomy, then tap Check. Feedback shows your result. Scoring regions are approximate and intended for self-study.</p>',[['Full guide',()=>$('guide').click()],['Got it',()=>{},'primary']])
+}
+function phoneNotes(){
+ cancelGesture();
+ const hidden=mystery||challenge()&&!graded,options=[];
+ const note=$('lesson').innerHTML.replaceAll('Click','Tap').replaceAll('click','tap').replace('Scroll up','Swipe up');
+ if(!challenge()&&!mystery&&!editing){
+  if(id===7)options.push([bonusActive?'Main finding':'Bonus finding',bonusActive?()=>selectSite(7):openBonus,'primary']);
+  options.push(['Blind scan',shuffleImage])
+ }
+ if(challenge()&&mark)options.push(['My mark',()=>{panel(false);jump(mark[2],true)}]);
+ if(hidden&&!mystery)options.push([modelOpen?'Open MRA':'Choose origin',()=>panel(!modelOpen),'primary']);
+ else options.push(['Done',()=>{},'primary']);
+ dialog(editing?'Edit targets':mystery?'Blind scan':hidden?'Challenge steps':currentCase()[1],'<p class="noteTag">'+$('sub').textContent+'</p><p>'+note+'</p>',options)
+}
+function touchToolMenu(){
+ const rows=Object.entries(touchActions).map(([k,[label,ic,help]])=>[ic,k==='level'?'Window / level':k==='auto'?'Window from ROI':k==='mark'?'Browse and mark':label,k==='mark'&&kind==='rot'?'Drag to rotate. Tap a vessel to open the source slice.':help,()=>chooseTool(k),tool===k]);
+ rows.push(['settings','More image controls','Set exact values or invert grayscale',actionsPanel]);
+ sheet('Image tools',rows,'<p>Pinch to zoom. Use two fingers to pan.</p>')
+}
+function phoneLayout(){
+ cancelGesture();modelOpen=false;
+ document.body.classList.toggle('handset',phone());
+ document.body.classList.remove('anatomy');$('app').classList.remove('anatomySlot');
+ if(phone())panel(false,false);
+ else{can.setAttribute('aria-label','MRA. Scroll or drag to browse. Click to mark a finding. See Controls for more options.');$('back').removeAttribute('aria-label');$('forward').removeAttribute('aria-label')}
+ footer();requestAnimationFrame(()=>{drawModel();render()})
+}
+$('phoneContents').onclick=()=>openChapter('index');
+$('moreMenu').onclick=phoneMenu;
+$('showImage').onclick=()=>panel(false);
+$('showModel').onclick=()=>panel(true);
+$('roundButton').onclick=()=>{if(challenge()||mystery)$('explore').click();else $('quiz').click()};
+$('notes').onclick=phoneNotes;
+$('imageReset').onclick=()=>$('reset').click();
+$('imageFull').onclick=()=>toggleFocus();
+$('touchTool').onclick=touchToolMenu;
+phoneQuery?.addEventListener('change',phoneLayout);
+
 $('pins').replaceChildren();$('dlg').replaceChildren();$('dlg').removeAttribute('open');document.body.classList.remove('focus');
 buildPins();
-new ResizeObserver(()=>{drawModel();render(false)}).observe($('screen'));
+if(phone()){document.body.classList.toggle('handset',true);panel(false,false)}
+const panelObserver=new ResizeObserver(()=>{drawModel();render(false)});
+panelObserver.observe($('screen'));
+panelObserver.observe($('space'));
 load(0);
 
 // All drawings are original teaching schematics. Coordinates are arbitrary, not measurements.
@@ -1414,7 +1821,7 @@ function openStudy(value){
  if(!Number.isInteger(j)||j<0||j>=D.length)return;
  book.close();if(document.body.classList.contains('focus'))toggleFocus();
  load(j,bonus);
- if(innerWidth<935)$('right').scrollIntoView({block:'start'})
+ if(!phone()&&innerWidth<935)$('right').scrollIntoView({block:'start'})
 }
 function bookAction(data){
  const {page,action,study,answer}=data;
@@ -1436,7 +1843,7 @@ function bookAction(data){
   $('answerNote').className=i===2?'good':'retry';
   $('answerNote').textContent=['The branch could be too small to see. Check the source images before deciding.','A small size is common in infundibula, but it cannot prove the diagnosis.','Correct. Review the source slices and other angles for the branch and the shape of its origin.'][i];return
  }
- if(action==='controls'||action==='guide'){book.close();$(action).click();return}
+ if(action==='controls'||action==='guide'){book.close();if(phone()&&action==='guide')touchGuide();else $(action).click();return}
  if(canJump()&&(action==='blind'||action==='quiz')){book.close();if(action==='blind')shuffleImage();else start()}
 }
 $('contents').onclick=()=>openChapter('index');
