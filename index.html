@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://static.cloudflareinsights.com/beacon.min.js; img-src data: blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; object-src 'none'; base-uri 'none'">
 <title>ICA Aneurysm Atlas | MattVoxel</title>
 <meta name="application-name" content="MattVoxel">
 <meta name="description" content="MattVoxel | Interactive Neuroradiology Education. Explore nine MRA cases with a linked ICA model, illustrated lessons and a localization challenge.">
@@ -1491,7 +1491,11 @@ async function exportCopy(){
  exporting=true;
  const targets=JSON.stringify(D);
  try{
-  let parts=['<!doctype html>\n<html lang="en">',document.head.outerHTML,'<body>',cleanApp,'<dialog id="dlg"></dialog>'];
+  // Keep the downloadable atlas self-contained under its original offline policy.
+  const offlineHead=document.head.outerHTML
+    .replace(' https://static.cloudflareinsights.com/beacon.min.js','')
+    .replace(' https://cloudflareinsights.com/cdn-cgi/rum','');
+  let parts=['<!doctype html>\n<html lang="en">',offlineHead,'<body>',cleanApp,'<dialog id="dlg"></dialog>'];
   for(let j=0;j<D.length;j++){
    toast('Preparing offline copy · '+(j+1)+' / '+D.length,45000);
    const bytes=await studyBytes(j);
@@ -1500,6 +1504,7 @@ async function exportCopy(){
    parts.push('<\/script>\n')
   }
   for(let script of document.scripts){
+   if(script.hasAttribute('data-cf-beacon'))continue;
    if(/^v[0-9]+$/.test(script.id))continue;
    parts.push(script.id==='data'?'<script id="data" type="application/json">'+targets+'<\/script>':script.outerHTML,'\n')
   }
@@ -1850,4 +1855,6 @@ $('contents').onclick=()=>openChapter('index');
 book.onclick=e=>{const b=e.target.closest('button');if(b&&book.contains(b))bookAction(b.dataset)};
 
 
-</script></body></html>
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eb6cb0d7ba0b4dc9b935f3d14e30902c"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
