@@ -555,7 +555,7 @@ document.querySelectorAll('[data-icon]').forEach(b=>{b.insertAdjacentHTML('after
 const cases=[
 ['Petrous ICA','Left petrous ICA','Petrous segment · C2','Follow the ICA through the carotid canal. Compare the left-sided contour at the bend with the smaller, more uniform vessel on the right.'],
 ['Meningohypophyseal','Right meningohypophyseal trunk','Cavernous segment · C4','Look along the posterior bend of the cavernous ICA. The meningohypophyseal trunk usually arises here, proximal to the inferolateral trunk.'],
-['Inferolateral trunk','Left inferolateral trunk','Cavernous segment · C4','Aneurysm or infundibulum? Trace the lateral projection for a branch leaving its apex. The teaching case leaves the distinction open.'],
+['Inferolateral trunk','Left inferolateral trunk aneurysm','Cavernous segment · C4','Follow the left cavernous ICA to the inferolateral trunk origin. Look for the aneurysm projecting laterally.'],
 ['Paraophthalmic','Left paraophthalmic ICA','Distal dural ring region','Look for a medial projection and compare its neck with the ophthalmic artery origin. The precise relationship to the distal dural ring may be indeterminate on MRA alone.'],
 ['Ophthalmic','Right ophthalmic artery origin','Ophthalmic segment · C6','Trace the ophthalmic artery toward the optic canal and compare its origin with the neck of the outpouching. A nearby superior hypophyseal origin can be difficult to distinguish.'],
 ['Superior hypophyseal','Right superior hypophyseal region','Supraclinoid ICA · C6','Follow the medial wall of the supraclinoid ICA toward the pituitary stalk. Individual superior hypophyseal branches are often too small to see on MRA.'],
@@ -1805,7 +1805,7 @@ function readCompare(){
  <div class="actionsRow">${['Definitely an aneurysm','Definitely an infundibulum','Indeterminate on this view'].map((q,i)=>'<button class="outline" id="check'+i+'" data-answer="'+i+'" aria-pressed="false">'+q+'</button>').join('')}</div>
  <p id="answerNote" role="status"></p></div>
  ${canJump()?`<div class="lineTitle"><h3>Try it on the source images</h3><small>Targets stay hidden on opening.</small></div>
- <div class="actionsRow"><button data-study="2" class="outline">03 · Left inferolateral trunk</button><button data-study="7" class="outline">08 · Left anterior choroidal</button><button data-study="bonus" class="outline">08 bonus · Right ILT infundibulum</button></div><p class="lede">In case 03, decide how confidently you can trace the branch. In case 08, compare the two sides of the same study.</p>`:''}
+ <div class="actionsRow"><button data-study="2" class="outline">03 · Left ILT aneurysm</button><button data-study="7" class="outline">08 · Left anterior choroidal</button><button data-study="bonus" class="outline">08 bonus · Right ILT infundibulum</button></div><p class="lede">In case 03, locate the left inferolateral trunk aneurysm. In case 08, compare the two sides of the same study.</p>`:''}
  ${readingList(['neuro','mra','shape'])}
  <div class="nextLine"><button data-page="types" class="outline">‹ Aneurysm types</button>${backToStudy()}</div>`
 }
